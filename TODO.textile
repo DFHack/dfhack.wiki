@@ -1,14 +1,8 @@
-* add notes, zoom locations
 * LUA frontend
 * Python bindings
-* smoke/mist
 * use wagon creatures to get at where are creatures facing
-* better memory segment awareness, fix incrementalsearch on windows
-* screen reader
 * find offsets of matgloss colors for all versions
 * find item vector and related addresses for all versions
 * auto-resolve vtables
-* solve problem wit vein vtable filtering and glaciers
 * make suspend/resume refcounted
 * buildings - orientation, completeness
-* designation coords
