@@ -1,8 +1,0 @@
-* LUA frontend
-* Python bindings
-* use wagon creatures to get at where are creatures facing
-* find offsets of matgloss colors for all versions
-* find item vector and related addresses for all versions
-* auto-resolve vtables
-* make suspend/resume refcounted
-* buildings - orientation, completeness
