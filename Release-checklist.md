@@ -21,6 +21,7 @@
 - Upload binaries
 - Push to master
 - Release!
+
 ## For people providing builds of new releases
 - Use the same CMake settings as above
 - Run `devel/check-release` in DF
