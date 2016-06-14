@@ -1,0 +1,22 @@
+- Check milestone for remaining issues/PRs
+- Disable development stuff (`BUILD_DEVEL:OFF`)
+- Disable dev plugins (`BUILD_DEV_PLUGINS:OFF`)
+- Enable Stonesense (`BUILD_STONESENSE:ON`)
+- Enable docs (`BUILD_DOCS:ON`)
+- Disable any custom things (check `plugins/CMakeLists.custom.txt`)
+- Make sure all submodules correspond to their latest public commits (in the repos in `.gitmodules`)
+- Make sure everything compiles
+  - Check [travis build](https://travis-ci.org/DFHack/dfhack)
+- Update versions:
+  - CMakeLists.txt
+  - NEWS.rst (except prereleases)
+- Test clean installation
+  - Test world generation, embark, saving, loading, saving
+  - Make sure DF quits from the main menu normally
+  - Run `devel/check-release`
+- `make package`
+- Tag/push release
+- Write release notes, save as draft
+- Upload binaries
+- Push to master
+- Release!
