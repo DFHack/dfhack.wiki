@@ -1,3 +1,4 @@
+## For people making new releases
 - Check milestone for remaining issues/PRs
 - Disable development stuff (`BUILD_DEVEL:OFF`)
 - Disable dev plugins (`BUILD_DEV_PLUGINS:OFF`)
@@ -20,3 +21,6 @@
 - Upload binaries
 - Push to master
 - Release!
+## For people providing builds of new releases
+- Use the same CMake settings as above
+- Run `devel/check-release` in DF
