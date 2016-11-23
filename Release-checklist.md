@@ -1,9 +1,9 @@
 ## For people making new releases
 - Check milestone for remaining issues/PRs
-- Disable development stuff (`BUILD_DEVEL:OFF`)
-- Disable dev plugins (`BUILD_DEV_PLUGINS:OFF`)
-- Enable Stonesense (`BUILD_STONESENSE:ON`)
-- Enable docs (`BUILD_DOCS:ON`)
+- Disable development stuff (`BUILD_DEVEL=OFF`)
+- Disable dev plugins (`BUILD_DEV_PLUGINS=OFF`)
+- Enable Stonesense (`BUILD_STONESENSE=ON`)
+- Enable docs (`BUILD_DOCS=ON`)
 - Disable any custom things (check `plugins/CMakeLists.custom.txt`)
 - Make sure all submodules correspond to their latest public commits (in the repos in `.gitmodules`)
 - Make sure everything compiles
