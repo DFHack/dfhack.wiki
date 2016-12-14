@@ -21,6 +21,8 @@
 - Upload binaries
 - Push to master
 - Release!
+- Add "DFHack future" section to NEWS.rst and NEWS-dev.rst
+- Tag release in submodules (scripts and xml)
 
 ## For people providing builds of new releases
 - Use the same CMake settings as above
