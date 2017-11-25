@@ -7,6 +7,7 @@
 - Check version info (and prerelease flag) in `CMakeLists.txt`
 - Disable any custom things (check `plugins/CMakeLists.custom.txt`)
 - Make sure all submodules correspond to their latest public commits (in the repos in `.gitmodules`)
+  - Make sure these are all **committed** in the DFHack repo
 - Make sure everything compiles
   - Check [travis build](https://travis-ci.org/DFHack/dfhack)
 - Update versions:
