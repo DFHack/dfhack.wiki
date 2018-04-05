@@ -12,7 +12,7 @@
   - Check [travis build](https://travis-ci.org/DFHack/dfhack)
 - Update versions:
   - CMakeLists.txt
-  - NEWS.rst (except prereleases)
+  - changelog.txt
 - Test clean installation
   - Test world generation, embark, saving, loading, saving
   - Make sure DF quits from the main menu normally
@@ -23,7 +23,7 @@
 - Upload binaries
 - Push to master
 - Release!
-- Add "DFHack future" section to NEWS.rst and NEWS-dev.rst
+- Add "future" section to changelog.txt
 - Tag release in submodules (scripts and xml)
 
 ## For people providing builds of new releases
