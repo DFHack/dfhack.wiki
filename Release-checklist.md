@@ -3,8 +3,13 @@
 - Check version info (and prerelease flag) in `CMakeLists.txt`
 - Make sure all submodules correspond to their latest public commits (in the repos in `.gitmodules`)
   - Make sure these are all **committed** in the DFHack repo
-- Update changelog.txt in each submodule (scripts and df-structures)
-- Tag and push submodules
+- Update versions and contents of changelog.txt in each submodule:
+  - scripts/changelog.txt
+  - library/xml/changelog.txt
+- Tag and push submodules:
+  - scripts
+  - xml
+  - stonesense, if necessary
 - Make sure everything compiles
 - Update versions:
   - CMakeLists.txt
