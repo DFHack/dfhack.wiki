@@ -1,6 +1,7 @@
 ## New checklist for automated releases
 - Check [project](https://github.com/orgs/dfhack/projects) for remaining issues/PRs
 - Check version info (and prerelease flag) in `CMakeLists.txt`
+- Make sure everything compiles
 - Make sure all submodules correspond to their latest public commits (in the repos in `.gitmodules`)
   - Make sure these are all **committed** in the DFHack repo
 - Update versions and contents of changelog.txt in each submodule:
@@ -10,7 +11,6 @@
   - scripts
   - xml
   - stonesense, if necessary
-- Make sure everything compiles
 - Update versions:
   - CMakeLists.txt
   - changelog.txt
