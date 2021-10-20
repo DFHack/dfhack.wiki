@@ -1,3 +1,0 @@
-Welcome to the dfhack wiki!
-
-"The DFHack documentation can be found here.":https://dfhack.readthedocs.org/en/stable/
