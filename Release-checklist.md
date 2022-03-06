@@ -23,6 +23,7 @@
 - Publish release!
 - Push develop to master
 - Add "Future" section to all `changelog.txt`s
+  - pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps prevent merge conflicts for the first few PRs.
 - Create project for next release, copy automation settings from previous release
 - Move any remaining To Do or In Progress items from last release project to next release project
 - Close project for last release
