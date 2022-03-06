@@ -1,9 +1,11 @@
-## New checklist for automated releases
-- Check [project](https://github.com/orgs/dfhack/projects) for remaining issues/PRs
-- Check version info (and prerelease flag) in `CMakeLists.txt`
-- Make sure everything compiles
+# Checklist for automated releases
+- Triage remaining issues/PRs in [release project](https://github.com/orgs/dfhack/projects)
+  - It's best to not merge anything risky just before release. There's always the next release.
 - Make sure all submodules correspond to their latest public commits (in the repos in `.gitmodules`)
   - Make sure these are all **committed** in the DFHack repo
+- Update versions:
+  - [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) (also ensure prerelease flag is false)
+  - changelog.txt (also alphabetize and clean up entries)
 - Update versions and contents of changelog.txt in each submodule:
   - scripts/changelog.txt
   - library/xml/changelog.txt
@@ -11,43 +13,17 @@
   - scripts
   - xml
   - stonesense, if necessary
-- Update versions:
-  - CMakeLists.txt
-  - changelog.txt
+- Make sure everything compiles, including docs
+- Create a new release on GitHub. This will create a tag for the dfhack repo.
+  - Write release notes, save as draft
 - Test clean installation
   - Test world generation, embark, saving, loading, saving
   - Make sure DF quits from the main menu normally
   - Run `devel/check-release`
-- Publish release notes when ready
-- Release!
-
-## For people making new releases
-- Check milestone for remaining issues/PRs
-- Disable development stuff (`BUILD_DEVEL=OFF`)
-- Disable dev plugins (`BUILD_DEV_PLUGINS=OFF`)
-- Enable Stonesense (`BUILD_STONESENSE=ON`)
-- Enable docs (`BUILD_DOCS=ON`)
-- Check version info (and prerelease flag) in `CMakeLists.txt`
-- Disable any custom things (check `plugins/CMakeLists.custom.txt`)
-- Make sure all submodules correspond to their latest public commits (in the repos in `.gitmodules`)
-  - Make sure these are all **committed** in the DFHack repo
-- Make sure everything compiles
-  - Check [travis build](https://travis-ci.org/DFHack/dfhack)
-- Update versions:
-  - CMakeLists.txt
-  - changelog.txt
-- Test clean installation
-  - Test world generation, embark, saving, loading, saving
-  - Make sure DF quits from the main menu normally
-  - Run `devel/check-release`
-- `make package`
-- Tag/push release
-- Write release notes, save as draft
-- Upload binaries
-- Push to master
-- Release!
-- Add "future" section to changelog.txt
-
-## For people providing builds of new releases
-- Use the same CMake settings as above
-- Run `devel/check-release` in DF
+- Attach binaries from  https://dfhack.org/builds/ at latest commit to release
+- Publish release!
+- Push develop to master
+- Add "Future" section to changelog.txt
+- Create project for next release
+- Move any To Do or In Progress items from last release project to next release project
+- Close project for last release
