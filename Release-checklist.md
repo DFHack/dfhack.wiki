@@ -1,30 +1,32 @@
 # Checklist for automated releases
-- Triage remaining issues/PRs in [release project](https://github.com/orgs/dfhack/projects)
-  - It's best to not merge anything risky just before release. There's always the next release.
-- Make sure all submodules correspond to their latest public commits (in the repos in `.gitmodules`)
-  - Make sure these are all **committed** in the DFHack repo
-- Update versions:
-  - [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) (also ensure prerelease flag is false)
-  - changelog.txt (also alphabetize and clean up entries)
-- Update versions and contents of changelog.txt in each submodule:
-  - scripts/changelog.txt
-  - library/xml/changelog.txt
-- Tag and push submodules:
-  - scripts
-  - xml
-  - stonesense, if necessary
-- Make sure everything compiles, including docs
-- Create a new release on GitHub. This will create a tag for the dfhack repo, build binaries, and attach them to the release.
-  - Write release notes, save as draft
-- Test clean installation
-  - Test world generation, embark, saving, loading, saving
-  - Make sure DF quits from the main menu normally
-  - Run `devel/check-release`
-- Publish release!
-- Push develop to master
-- Add "Future" section to all `changelog.txt`s
-  - pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps prevent merge conflicts for the first few PRs.
-- Create project for next release, copy automation settings from previous release
-- Move any remaining To Do or In Progress items from last release project to next release project
-- Close project for last release
-- Announce new version in forum thread
+1. Triage remaining issues/PRs in [release project](https://github.com/orgs/dfhack/projects)
+    - It's best to not merge anything risky just before release. There's always the next release.
+1. In your local clone of the `DFHack/develop` branch, make sure your checkout and all submodules (listed in `.gitmodules`) are up to date with their latest public commits and have no uncommitted/unpushed local changes.
+1. Update version string in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) and ensure prerelease flag is false
+1. Replace "Future" with version number and alphabetize and clean up entries for
+    - `changelog.txt`
+    - `scripts/changelog.txt`
+    - `library/xml/changelog.txt`
+1. Commit changes to submodules
+1. Tag and push submodules
+    - `scripts`
+    - `library/xml`
+    - `stonesense` (if any changes since last tag)
+1. Make sure everything compiles locally, including docs
+1. Commit and push changes to `develop`, including new submodule HEADs
+1. Create a new release on GitHub. This will create a tag for the dfhack repo, build binaries, and attach them to the release.
+    - Write release notes, based on changelog entries; save as draft
+1. Using release binaries, test clean installation
+    - Test world generation, embark, saving, loading, saving
+    - Make sure DF quits from the main menu normally
+    - Run `devel/check-release`
+1. Publish release!
+1. Push develop to master
+1. Add "Future" section to all `changelog.txt`s
+    - pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps prevent merge conflicts for the first few PRs.
+1. Create project for next release
+    - Copy automation settings from previous release
+    - Move any remaining To Do or In Progress items from last release project to next release project
+    - Close project for last release
+1. Announce new version in forum thread
+    - Update latest version text and link in first post
