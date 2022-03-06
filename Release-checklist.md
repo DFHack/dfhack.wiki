@@ -14,17 +14,16 @@
   - xml
   - stonesense, if necessary
 - Make sure everything compiles, including docs
-- Create a new release on GitHub. This will create a tag for the dfhack repo.
+- Create a new release on GitHub. This will create a tag for the dfhack repo, build binaries, and attach them to the release.
   - Write release notes, save as draft
 - Test clean installation
   - Test world generation, embark, saving, loading, saving
   - Make sure DF quits from the main menu normally
   - Run `devel/check-release`
-- Attach binaries from  https://dfhack.org/builds/ at latest commit to release
 - Publish release!
 - Push develop to master
-- Add "Future" section to changelog.txt
-- Create project for next release
-- Move any To Do or In Progress items from last release project to next release project
+- Add "Future" section to all `changelog.txt`s
+- Create project for next release, copy automation settings from previous release
+- Move any remaining To Do or In Progress items from last release project to next release project
 - Close project for last release
 - Announce new version in forum thread
