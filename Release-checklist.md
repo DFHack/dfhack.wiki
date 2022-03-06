@@ -27,3 +27,4 @@
 - Create project for next release
 - Move any To Do or In Progress items from last release project to next release project
 - Close project for last release
+- Announce new version in forum thread
