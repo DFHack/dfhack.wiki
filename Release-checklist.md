@@ -30,3 +30,4 @@
     - Close project for last release
 1. Announce new version in forum thread
     - Update latest version text and link in first post
+    - Run `gen_changelog.py -a` to dump the changelogs to a text file if you need it for the post
