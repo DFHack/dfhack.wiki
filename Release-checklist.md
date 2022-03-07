@@ -2,7 +2,7 @@
 1. Triage remaining issues/PRs in [release project](https://github.com/orgs/dfhack/projects)
     - It's best to not merge anything risky just before release. There's always the next release.
 1. In your local clone of the `DFHack/develop` branch, make sure your checkout and all submodules (listed in `.gitmodules`) are up to date with their latest public commits and have no uncommitted/unpushed local changes.
-1. Update version string in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) and ensure prerelease flag is false
+1. Update version string in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) and ensure the prerelease flag is set appropriately (false for stable releases)
 1. Replace "Future" with version number and alphabetize and clean up entries for
     - `changelog.txt`
     - `scripts/changelog.txt`
@@ -13,7 +13,8 @@
     - `library/xml`
     - `stonesense` (if any changes since last tag)
 1. Make sure everything compiles locally, including docs
-1. Commit and push changes to `develop`, including new submodule HEADs
+1. Commit and push changes to `develop`
+    - ensure that any updates you pushed to submodules are tracked in the latest commit to `DFHack/develop`
 1. Create a new release on GitHub. This will create a tag for the dfhack repo, generate release notes, build binaries, and attach them to the release.
     - Save as draft
 1. Using release binaries, test clean installation
@@ -22,8 +23,10 @@
     - Run `devel/check-release`
 1. Publish release!
 1. Push develop to master
+    - `git push origin develop:master` is one way
+    - this may require temporarily adjusting branch protection rules
 1. Add "Future" section to all `changelog.txt`s
-    - pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps prevent merge conflicts for the first few PRs.
+    - pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps prevent merge conflicts for the first few PRs after the release.
 1. Create project for next release
     - Copy automation settings from previous release
     - Move any remaining To Do or In Progress items from last release project to next release project
