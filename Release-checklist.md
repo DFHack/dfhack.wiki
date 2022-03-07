@@ -14,8 +14,8 @@
     - `stonesense` (if any changes since last tag)
 1. Make sure everything compiles locally, including docs
 1. Commit and push changes to `develop`, including new submodule HEADs
-1. Create a new release on GitHub. This will create a tag for the dfhack repo, build binaries, and attach them to the release.
-    - Write release notes, based on changelog entries; save as draft
+1. Create a new release on GitHub. This will create a tag for the dfhack repo, generate release notes, build binaries, and attach them to the release.
+    - Save as draft
 1. Using release binaries, test clean installation
     - Test world generation, embark, saving, loading, saving
     - Make sure DF quits from the main menu normally
