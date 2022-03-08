@@ -7,6 +7,8 @@
     - `changelog.txt`
     - `scripts/changelog.txt`
     - `library/xml/changelog.txt`
+1. Add new "Future" section to all `changelog.txt`s
+    - pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps prevent merge conflicts for the first few PRs after the release.
 1. Commit changes to submodules
 1. Tag and push submodules
     - `scripts`
@@ -26,8 +28,6 @@
 1. Push develop to master
     - `git push origin develop:master` is one way
     - this may require temporarily adjusting branch protection rules
-1. Add "Future" section to all `changelog.txt`s
-    - pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps prevent merge conflicts for the first few PRs after the release.
 1. Create project for next release
     - Copy automation settings from previous release
     - Move any remaining To Do or In Progress items from last release project to next release project
