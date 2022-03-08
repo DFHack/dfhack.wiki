@@ -12,7 +12,8 @@
     - `scripts`
     - `library/xml`
     - `stonesense` (if any changes since last tag)
-1. Make sure everything compiles locally, including docs
+1. Make sure everything compiles locally, including docs. Ensure BUILD_TESTS is ON.
+    - On the title screen, run `test` (no arguments means all tests in all modes, including `fortress` mode)
 1. Commit and push changes to `develop`
     - ensure that any updates you pushed to submodules are tracked in the latest commit to `DFHack/develop`
 1. Create a new release on GitHub. This will create a tag for the dfhack repo, generate release notes, build binaries, and attach them to the release.
