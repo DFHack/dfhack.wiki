@@ -10,10 +10,10 @@
 1. Add new "Future" section to all `changelog.txt`s
     - pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps prevent merge conflicts for the first few PRs after the release.
 1. Commit changes to submodules
-1. Tag and push submodules
+1. Tag and push submodules (e.g. `git tag -a 0.47.05-r4 -m 'Bump to 0.47.05-r4'; git push --tags origin master`)
     - `scripts`
     - `library/xml`
-    - `stonesense` (if any changes since last tag)
+    - `plugins/stonesense` (if any changes since last tag)
 1. Make sure everything compiles locally, including docs. Ensure BUILD_TESTS is ON.
     - On the title screen, run `test` (no arguments means all tests in all modes, including `fortress` mode)
 1. Commit and push changes to `develop`
