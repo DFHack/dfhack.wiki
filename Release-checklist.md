@@ -18,13 +18,15 @@
     - On the title screen, run `test` (no arguments means all tests in all modes, including `fortress` mode)
 1. Commit and push changes to `develop`
     - ensure that any updates you pushed to submodules are tracked in the latest commit to `DFHack/develop`
-1. Create a new release on GitHub. This will create a tag for the dfhack repo, generate release notes, build binaries, and attach them to the release.
+1. While you're waiting for the release binaries to build, create a new release on GitHub. This will create a tag for the dfhack repo, generate release notes, build binaries, and attach them to the release.
+    - Run `python docs/gen_changelog.py -a` to generate the combined changelog
+    - Copy `docs/_changelogs/$RELEASE-github.txt` into the release notes on GitHub
     - Save as draft
-1. Using release binaries, test clean installation
+1. Using [release binaries](https://buildmaster.lubar.me/applications/17/releases), test a clean installation
     - Test world generation, embark, saving, loading, saving
     - Make sure DF quits from the main menu normally
     - Run `devel/check-release`
-1. Publish release!
+1. Attach binaries (download them from the buildmaster and upload them to the GitHub release) and publish!
 1. Push develop to master
     - `git push origin develop:master` is one way
     - this may require temporarily adjusting branch protection rules
