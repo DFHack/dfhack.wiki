@@ -19,17 +19,14 @@
 1. Commit and push changes to `develop`
     - Ensure that any updates you pushed to submodules are tracked in the latest commit to `DFHack/develop`
 1. Tag and push `dfhack`: `git tag -a 0.47.05-r4 -m 'Bump to 0.47.05-r4'; git push --tags origin develop`
-    - This will trigger a release pipeline on the [buildmaster](https://buildmaster.lubar.me/releases?ApplicationId=3&Pipeline=dfhack-raft%3A%3ADFHack)
-1. Wait for the release binaries to build
-1. Using the release binaries, test a clean installation
+    - This will trigger a release pipeline on the [buildmaster](https://buildmaster.lubar.me/releases?ApplicationId=3&Pipeline=dfhack-raft%3A%3ADFHack) that will build the release binaries, create a draft release on GitHub, populate the release notes, and attach the binaries to the release.
+1. Using the release binaries, sanity check with a clean installation
     - Test world generation, embark, saving, loading, saving
     - Make sure DF quits from the main menu normally
     - Run `devel/check-release`
-1. Promote the build pipeline to Publish
-1. Push develop to master
-    - `git push origin develop:master` is one way
-    - this may require temporarily adjusting branch protection rules
-1. Create project for next release
+1. Promote the pipeline on buildmaster to Publish
+1. Push develop to master (`git push origin develop:master`)
+1. Create a project on GitHub in the DFHack org for the next release
     - Copy automation settings from previous release
     - Move any remaining To Do or In Progress items from last release project to next release project
     - Close project for last release
