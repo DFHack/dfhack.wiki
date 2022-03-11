@@ -30,6 +30,8 @@
     - Copy automation settings from previous release
     - Move any remaining To Do or In Progress items from last release project to next release project
     - Close project for last release
-1. Announce new version in forum thread
-    - Update latest version text and link in first post
-    - If you want the changelog for three post, run `python docs/gen_changelog.py -a` and get the text from `docs/_changelogs/$RELEASE-github.txt`
+1. Send out release announcements
+    - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8310444#msg8310444))
+    - Update latest version text and link in [first post](http://www.bay12forums.com/smf/index.php?topic=164123.msg7453045#msg7453045)
+    - Announce new version in r/dwarffortress ([example](https://www.reddit.com/r/dwarffortress/comments/phxtkc/dfhack_04705r3_released/))
+      - Run `python docs/gen_changelog.py -a` and get the text from `docs/_changelogs/$RELEASE-reddit.txt`
