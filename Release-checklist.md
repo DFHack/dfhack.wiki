@@ -25,7 +25,6 @@
     - Make sure DF quits from the main menu normally
     - Run `devel/check-release`
 1. Promote the pipeline on buildmaster to Publish
-    - NOTE: there is currently a bug in the release pipeline that causes it to hang forever on the "Test" step. Until this is fixed, the DF process needs to be manually killed on the build server for the pipeline to continue. Ping BenLubar for this manual action.
 1. Push develop to master (`git push origin develop:master`)
 1. Create a project on GitHub in the DFHack org for the next release
     - Copy automation settings from previous release
