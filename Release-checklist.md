@@ -26,12 +26,12 @@
     - Run `devel/check-release`
 1. Promote the pipeline on buildmaster to Publish
 1. Push develop to master (`git push origin develop:master`)
-1. Create a project on GitHub in the DFHack org for the next release
-    - Copy automation settings from previous release
-    - Move any remaining To Do or In Progress items from last release project to next release project
-    - Close project for last release
 1. Send out release announcements
     - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8310444#msg8310444))
     - Update latest version text and link in [first post](http://www.bay12forums.com/smf/index.php?topic=164123.msg7453045#msg7453045) (if you are not Lethosor, ping Lethosor for this)
     - Announce new version in r/dwarffortress ([example](https://www.reddit.com/r/dwarffortress/comments/phxtkc/dfhack_04705r3_released/))
       - Run `python docs/gen_changelog.py -a` and get the text from `docs/_changelogs/$RELEASE-reddit.txt`
+1. Create a project on GitHub in the DFHack org for the next release
+    - Copy automation settings from previous release
+    - Move any remaining To Do or In Progress items from last release project to next release project
+    - Close project for last release
