@@ -24,7 +24,7 @@
     - Test world generation, embark, saving, loading, saving
     - Make sure DF quits from the main menu normally
     - Run `devel/check-release`
-1. Promote the pipeline on buildmaster to Publish
+1. Publish the GitHub draft release!
 1. Push develop to master (`git push origin develop:master`)
 1. Send out release announcements
     - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8310444#msg8310444))
