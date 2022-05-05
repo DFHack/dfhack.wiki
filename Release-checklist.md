@@ -4,7 +4,7 @@
 1. In your local clone of the `DFHack/develop` branch, make sure your checkout and all submodules (listed in `.gitmodules`) are up to date with their latest public commits and have no uncommitted/unpushed local changes.
 1. Update version string in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) and ensure the prerelease flag is set appropriately (false for stable releases)
 1. Replace "Future" with version number and clean up entries for
-    - `changelog.txt`
+    - `docs/changelog.txt`
     - `scripts/changelog.txt`
     - `library/xml/changelog.txt`
 1. Add new "Future" section to all `changelog.txt` files
