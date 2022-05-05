@@ -32,6 +32,6 @@
       - Run `python docs/gen_changelog.py -a` and get the text from `docs/_changelogs/$RELEASE-reddit.txt`
 1. Push develop to master (`git push origin develop:master`)
 1. Create a project on GitHub in the DFHack org for the next release
-    - Copy automation settings from previous release
+    - Use one of the automation templates to set it all up
     - Move any remaining To Do or In Progress items from last release project to next release project
     - Close project for last release
