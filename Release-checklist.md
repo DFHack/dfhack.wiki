@@ -10,7 +10,7 @@
 1. Add new "Future" section to all `changelog.txt` files
     - Pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps contributors put entries in the correct sections.
 1. Commit changes to submodules
-1. Tag and push submodules (e.g. `git tag -a 0.47.05-r4 -m 'Bump to 0.47.05-r4'; git push --tags origin master` -- replace "origin" with the DFHack repo remote in this command and below if different for your setup)
+1. Tag and push submodules (e.g. `git tag -a 0.47.05-r4 -m 'Bump to 0.47.05-r4'; git push --tags origin master`)
     - `scripts`
     - `library/xml`
     - `plugins/stonesense`
@@ -18,7 +18,7 @@
     - On the title screen, run `test` (no arguments means all tests in all modes, including `fortress` mode, so have a fort save ready (in `region1` by default))
 1. Commit and push changes to `develop`
     - Ensure that any updates you pushed to submodules are tracked in the latest commit to `DFHack/develop`
-1. Tag and push `dfhack`: `git tag -a 0.47.05-r4 -m 'Bump to 0.47.05-r4'; git push --tags origin develop`
+1. Tag and push `dfhack`: `git tag -a 0.47.05-r4 -m 'Bump to 0.47.05-r4'; git push --tags origin develop -- replace "origin" with the DFHack repo remote if different for your setup`
     - This will trigger a release pipeline on the [buildmaster](https://buildmaster.lubar.me/releases?ApplicationId=3&Pipeline=dfhack-raft%3A%3ADFHack) that will build the release binaries, create a draft release on GitHub, populate the release notes, and attach the binaries to the release.
 1. Using the release binaries, sanity check with a clean installation
     - Test world generation, embark, saving, loading, saving
