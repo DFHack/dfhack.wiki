@@ -24,7 +24,7 @@
     - Test world generation, embark, saving, loading, saving
     - Make sure DF quits from the main menu normally
     - Run `devel/check-release`
-1. Publish the GitHub draft release (if not done already by the automation -- currently the dbg build accidentally "unpublishes" the release)
+1. Check to ensure the GitHub draft release has been published (if it's published, please remove this line, if published and then unpublished, please reopen [the bug](https://github.com/DFHack/dfhack/issues/2127))
 1. Send out release announcements
     - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8310444#msg8310444))
     - Update latest version text and link in [first post](http://www.bay12forums.com/smf/index.php?topic=164123.msg7453045#msg7453045) (if you are not Lethosor, ping Lethosor for this)
