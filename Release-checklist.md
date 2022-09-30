@@ -2,7 +2,7 @@
 1. Triage remaining issues/PRs in the [release project](https://github.com/orgs/dfhack/projects)
     - Don't feel pressure to merge anything risky just before a release. There's always the next release.
 1. In your local clone of the `DFHack/develop` branch, make sure your checkout and all submodules (listed in `.gitmodules`) are up to date with their latest public commits and have no uncommitted/unpushed local changes.
-1. Update version string in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) and ensure the prerelease flag is set appropriately (false for stable releases)
+1. Update version string in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) and ensure the prerelease flag is set appropriately (false for stable releases). Set the variable in the environment for later commands: `RELEASE=0.47.05-r7`.
 1. Replace "Future" with version number and clean up entries for
     - `docs/changelog.txt`
     - `scripts/changelog.txt`
@@ -10,7 +10,7 @@
 1. Add new "Future" section to all `changelog.txt` files
     - Pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps contributors put entries in the correct sections.
 1. Commit changes to submodules
-1. Tag and push submodules (e.g. `git tag -a 0.47.05-r4 -m 'Bump to 0.47.05-r4'; git push --tags origin master`)
+1. Tag and push submodules (e.g. `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin master`)
     - `scripts`
     - `library/xml`
     - `plugins/stonesense`
@@ -18,7 +18,7 @@
     - On the title screen, run `test` (no arguments means all tests in all modes, including `fortress` mode, so have a fort save ready (in `region1` by default))
 1. Commit and push changes to `develop`
     - Ensure that any updates you pushed to submodules are tracked in the latest commit to `DFHack/develop`
-1. Tag and push `dfhack`: `git tag -a 0.47.05-r4 -m 'Bump to 0.47.05-r4'; git push --tags origin develop -- replace "origin" with the DFHack repo remote if different for your setup`
+1. Tag and push `dfhack`: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin develop` (replace "origin" with the DFHack repo remote if different for your setup)
     - This will trigger a release pipeline on the [buildmaster](https://buildmaster.lubar.me/releases?ApplicationId=3&Pipeline=dfhack-raft%3A%3ADFHack) that will build the release binaries, create a draft release on GitHub, populate the release notes, attach the binaries to the release, and publish the release.
 1. Using the release binaries (which should now be attached to the release on GitHub), sanity check with a clean installation
     - Test world generation, embark, saving, loading, saving
