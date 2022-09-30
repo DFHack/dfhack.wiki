@@ -2,6 +2,10 @@
 1. Triage remaining issues/PRs in the [release project](https://github.com/orgs/dfhack/projects)
     - Don't feel pressure to merge anything risky just before a release. There's always the next release.
 1. In your local clone of the `DFHack/develop` branch, make sure your checkout and all submodules (listed in `.gitmodules`) are up to date with their latest public commits and have no uncommitted/unpushed local changes.
+1. Ensure that CI has not failed unexpectedly on the latest online changes:
+    - https://github.com/DFHack/dfhack/commits/develop
+    - https://github.com/DFHack/scripts/commits/master
+    - https://github.com/DFHack/df-structures/commits/master
 1. Update version string in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) and ensure the prerelease flag is set appropriately (false for stable releases). Set the variable in the environment for later commands: `RELEASE=0.47.05-r7`.
 1. Replace "Future" with version number and clean up entries for
     - `docs/changelog.txt`
