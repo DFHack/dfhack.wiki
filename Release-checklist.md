@@ -10,12 +10,12 @@
 1. Add new "Future" section to all `changelog.txt` files
     - Pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps contributors put entries in the correct sections.
 1. Commit changes to submodules
+1. Make sure everything compiles locally, including docs. Ensure BUILD_TESTS is ON.
+    - On the title screen, run `test` (no arguments means all tests in all modes, including `fortress` mode, so have a fort save ready (in `region1` by default))
 1. Tag and push submodules (e.g. `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin master`)
     - `scripts`
     - `library/xml`
     - `plugins/stonesense`
-1. Make sure everything compiles locally, including docs. Ensure BUILD_TESTS is ON.
-    - On the title screen, run `test` (no arguments means all tests in all modes, including `fortress` mode, so have a fort save ready (in `region1` by default))
 1. Commit and push changes to `develop`
     - Ensure that any updates you pushed to submodules are tracked in the latest commit to `DFHack/develop`
 1. Tag and push `dfhack`: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin develop` (replace "origin" with the DFHack repo remote if different for your setup)
