@@ -24,6 +24,7 @@
     - Ensure that any updates you pushed to submodules are tracked in the latest commit to `DFHack/develop`
 1. Tag and push `dfhack`: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin develop` (replace "origin" with the DFHack repo remote if different for your setup)
     - This will trigger a release pipeline on the [buildmaster](https://buildmaster.lubar.me/releases?ApplicationId=3&Pipeline=dfhack-raft%3A%3ADFHack) that will build the release binaries, create a draft release on GitHub, populate the release notes, attach the binaries to the release, and publish the release.
+    - The pipeline will create a draft release [here](https://github.com/DFHack/dfhack/releases). While the artifacts are building, feel free to edit the release notes to add an introductory blurb with screenshots of highlighted changes. Remember to save the draft after editing (but don't publish -- buildmaster will do that once all the artifacts are attached)
 1. Using the release binaries (which should now be attached to the release on GitHub), sanity check with a clean installation
     - Test world generation, embark, saving, loading, saving
     - Make sure DF quits from the main menu normally
