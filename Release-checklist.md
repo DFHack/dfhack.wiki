@@ -34,6 +34,7 @@
     - Update latest version text and link in [first post](http://www.bay12forums.com/smf/index.php?topic=164123.msg7453045#msg7453045) (if you are not Lethosor, ping Lethosor for this)
     - Announce new version in r/dwarffortress ([example](https://www.reddit.com/r/dwarffortress/comments/phxtkc/dfhack_04705r3_released/))
       - Run `python docs/gen_changelog.py -a` and get the text from `docs/changelogs/$RELEASE-reddit.txt`
+    - Announce in #announcements on Discord
 1. 
    ---
    For stable releases only:
