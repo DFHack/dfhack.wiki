@@ -1,20 +1,40 @@
-# Checklist for automated releases
+# Beta release
+
+This process pushes a pre-release build to the beta tester pool for testing and feedback. It is intended to be low-toil and higher frequency than the stable release process.
+
+1. Run the [Update submodules](https://github.com/DFHack/dfhack/actions/workflows/update-submodules.yml) GitHub action on the `develop` branch to ensure that all submodules are up to date.
+1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate. Set `DFHACK_RELEASE` to the *next* stable release version with a "b#" suffix. For example, if the last stable release was "r1" then set the string to "r2b1". If we do a second beta release before the final stable "r2" then the string would be "r2b2".
+1. Ensure the `DFHACK_PRERELEASE` flag is set to `TRUE`.
+1. Commit and push to `develop`
+1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the latest commit hash, the full version string (e.g. "50.07-r2b2"), and the "beta" release channel.
+1. Post to beta channel subscribers on Steam about the contents of the beta and what there is that we would like feedback on. (process for this TBD)
+1. Monitor for beta channel subscriber feedback (process for this TBD)
+
+Open questions:
+- Do we also want to make these interim beta releases available on our GitHub releases page? That would involve other tasks like tagging and maybe changelog updating (which adds toil). Perhaps we could automate the tagging and just not update the changelog, leaving the changelog to accumulate until we do a stable release? Do we care enough about these beta releases to tag them? They're intended to be lightweight and ephemeral. They might also unduly clutter the releases page.
+- Do we also want to post announcements to Reddit and other announcement channels? It might help recruitment into the beta tester pool, but it might also be annoying for those who just want announcements for releases that are intended for general public consumption.
+
+# Stable release
+
+This process creates a stable DFHack release meant for widespread distribution.
+
 1. Triage remaining issues/PRs in the [release project](https://github.com/orgs/dfhack/projects)
-    - Don't feel pressure to merge anything risky just before a release. There's always the next release.
+    - Don't feel pressure to merge anything risky just before a release. That's what beta releases are for.
 1. In your local clone of the `DFHack/develop` branch, make sure your checkout and all submodules (listed in `.gitmodules`) are up to date with their latest public commits and have no uncommitted/unpushed local changes.
 1. Ensure that CI has not failed unexpectedly on the latest online changes:
     - https://github.com/DFHack/dfhack/commits/develop
     - https://github.com/DFHack/scripts/commits/master
     - https://github.com/DFHack/df-structures/commits/master
-1. Update version string in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) and ensure the prerelease flag is set appropriately (false for stable releases). Set the variable in the environment for later commands: `RELEASE=0.47.05-r7`.
-1. Replace "Future" with version number and clean up entries for
+1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate.
+1. Ensure the `DFHACK_PRERELEASE` flag is set to `FALSE`.
+1. Replace "Future" with the version number and clean up changelog entries:
     - `docs/changelog.txt`
     - `scripts/changelog.txt`
     - `library/xml/changelog.txt`
 1. Add new "Future" section to all `changelog.txt` files
     - Pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps contributors put entries in the correct sections.
 1. Commit changes to submodules
-1. Make sure everything compiles locally, including docs. Ensure BUILD_TESTS is ON.
+1. Make sure everything compiles locally, including docs. Ensure `BUILD_TESTS` is `ON`.
     - On the title screen, run `test` (no arguments means all tests in all modes, including `fortress` mode, so have a fort save ready (in `region1` by default))
 1. Tag and push submodules (e.g. `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin master`)
     - `scripts`
@@ -23,24 +43,40 @@
 1. Commit and push changes to `develop`
     - Ensure that any updates you pushed to submodules are tracked in the latest commit to `DFHack/develop`
 1. Tag and push `dfhack`: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin develop` (replace "origin" with the DFHack repo remote if different for your setup)
-    - This will trigger a release pipeline on the [buildmaster](https://buildmaster.lubar.me/releases?ApplicationId=3&Pipeline=dfhack-raft%3A%3ADFHack) that will build the release binaries, create a draft release on GitHub, populate the release notes, attach the binaries to the release, and publish the release.
-    - The pipeline will create a draft release [here](https://github.com/DFHack/dfhack/releases). While the artifacts are building, feel free to edit the release notes to add an introductory blurb with screenshots of highlighted changes. Remember to save the draft after editing (but don't publish -- buildmaster will do that once all the artifacts are attached)
-1. Using the release binaries (which should now be attached to the release on GitHub), sanity check with a clean installation
+    - This will re-trigger GitHub build actions for the commit, producing a build artifact that knows that it comes from a tagged commit (so `devel/check-release` will pass on this build).
+1. Download and test the release artifact
+    - Download the build artifact from the MSVC build action for the tagged commit
+    - Rename it to `dfhack-$RELEASE-Windows-64bit.zip`
+    - Install to a local clean DF folder
     - Test world generation, embark, saving, loading, saving
     - Make sure DF quits from the main menu normally
     - Run `devel/check-release`
+    - If something goes wrong, fix, delete $RELEASE tag from GitHub and locally, re-tag, and re-push
+1. Push develop to master (`git push origin develop:master`)
+    - This will start the documentation build process and update the published "stable" docs
+1. Create and publish the GitHub release
+    - Go to the GitHub [Releases](https://github.com/DFHack/dfhack/releases) page
+    - Click "Draft a new release"
+    - Choose the tag you just pushed
+    - Give the release a title that matches the version (e.g. "DFHack 50.07-r1")
+    - Add demo videos, announcements, highlight blurbs, etc. to the description (copy the formatting from earlier releases)
+    - Run `python docs/gen_changelog.py -a` in your local dfhack clone, copy the text from `docs/changelogs/$RELEASE-github.txt`, and paste it in to the bottom of the release description
+    - Upload the renamed build artifact you downloaded to be a release artifact
+    - Click on "Publish"
+1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the tagged commit hash, the full version string (e.g. "50.07-r2"), and the "beta" release channel.
+1. Go to the [Steam builds page](https://partner.steamgames.com/apps/builds/2346660) and promote the build to the "default" branch
+    - For the build that you just pushed to "beta", click the "-- Select an app branch --" drop-down and select "default"
+    - Click on "Preview Change"
+    - Commit the change
 1. Send out release announcements
-    - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8310444#msg8310444))
+    - Post release notes to both beta and public channel subscribers on Steam (process for this TBD)
+    - Announce new version in r/dwarffortress ([example](https://www.reddit.com/r/dwarffortress/comments/127x7pr/dfhack_5007beta2_released/))
+    - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8461792#msg8461792))
     - Update latest version text and link in [first post](http://www.bay12forums.com/smf/index.php?topic=164123.msg7453045#msg7453045) (if you are not Lethosor, ping Lethosor for this)
-    - Announce new version in r/dwarffortress ([example](https://www.reddit.com/r/dwarffortress/comments/phxtkc/dfhack_04705r3_released/))
-      - Run `python docs/gen_changelog.py -a` and get the text from `docs/changelogs/$RELEASE-reddit.txt`
-    - Announce in #announcements on Discord
-1. Instructions below this point are for stable releases only:
-
-   ---
-   
-   Push develop to master (`git push origin develop:master`)
+    - Announce in [#announcements](https://discord.com/channels/793331351645323264/807444616731295755) on DFHack Discord
+    - Announce in [#mod-releases](https://discord.com/channels/329272032778780672/1066180550114680853) on Kitfox Discord
+    - Change the name of the release thread on Kitfox Discord to match the release version (if you are not Myk, ping Myk for this)
+1. Monitor all announcement channels for feedback and respond to questions/complaints
 1. Create a project on GitHub in the DFHack org for the next release
-    - Use one of the automation templates to set it all up
     - Move any remaining To Do or In Progress items from last release project to next release project
     - Close project for last release
