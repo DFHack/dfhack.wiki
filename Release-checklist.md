@@ -25,7 +25,7 @@ This process creates a stable DFHack release meant for widespread distribution.
     - https://github.com/DFHack/dfhack/commits/develop
     - https://github.com/DFHack/scripts/commits/master
     - https://github.com/DFHack/df-structures/commits/master
-1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate.
+1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate. Set `RELEASE` in your environment for the commands below (e.g. `RELEASE=50.07-r1`)
 1. Ensure the `DFHACK_PRERELEASE` flag is set to `FALSE`.
 1. Replace "Future" with the version number and clean up changelog entries:
     - `docs/changelog.txt`
