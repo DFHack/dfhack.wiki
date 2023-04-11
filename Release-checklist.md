@@ -51,7 +51,7 @@ This process creates a stable DFHack release meant for widespread distribution.
     - Test world generation, embark, saving, loading, saving
     - Make sure DF quits from the main menu normally
     - Run `devel/check-release`
-    - If something goes wrong, fix, delete $RELEASE tag from GitHub and locally, re-tag, and re-push
+    - If something goes wrong, fix it, delete the tag both from [GitHub](https://github.com/DFHack/dfhack/tags) and locally (`git tag -d $RELEASE`), re-tag, and re-push
 1. Push develop to master (`git push origin develop:master`)
     - This will start the documentation build process and update the published "stable" docs
 1. Create and publish the GitHub release
@@ -61,7 +61,7 @@ This process creates a stable DFHack release meant for widespread distribution.
     - Give the release a title that matches the version (e.g. "DFHack 50.07-r1")
     - Add demo videos, announcements, highlight blurbs, etc. to the description (copy the formatting from earlier releases)
     - Run `python docs/gen_changelog.py -a` in your local dfhack clone, copy the text from `docs/changelogs/$RELEASE-github.txt`, and paste it in to the bottom of the release description
-    - Upload the renamed build artifact you downloaded to be a release artifact
+    - Upload the renamed build artifact you downloaded to attach it to the release
     - Click on "Publish"
 1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the tagged commit hash, the full version string (e.g. "50.07-r2"), and the "beta" release channel.
 1. Go to the [Steam builds page](https://partner.steamgames.com/apps/builds/2346660) and promote the build to the "default" branch
