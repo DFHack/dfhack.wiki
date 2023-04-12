@@ -7,7 +7,13 @@ This process pushes a pre-release build to the Steam beta tester pool. It is int
 1. Ensure the `DFHACK_PRERELEASE` flag is set to `TRUE`.
 1. Commit and push to `develop`
 1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the latest commit hash, the full version string (e.g. "50.07-r2b2"), and the "beta" release channel.
-1. Post to beta channel subscribers on Steam about the contents of the beta and what there is that we would like feedback on. (process for this TBD)
+1. Post to beta channel subscribers on Steam
+    - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
+    - Select "A game update"
+    - Select "Small update / Patch notes"
+    - Set the release version as the "Event title" (e.g. "DFHack 50.07-r2rc1")
+    - Click "Link to build" and select the beta branch (be sure the build has been deployed to the branch first)
+    - Add patch notes and requests for feedback to the "Event description" field
 1. Monitor for beta channel subscriber feedback (on the Steam community page? process for this TBD)
 1. *Maybe* also post to Reddit and other announcement channels if we feel like we need to recruit more beta testers into the pool, but we should avoid posting so often that it is annoying for those who just want announcements for stable releases.
 
@@ -65,12 +71,20 @@ However, if we have already started committing beta features to `develop` and it
     - Upload the renamed build artifact you downloaded to attach it to the release
     - Click on "Publish"
 1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the tagged commit hash, the full version string (e.g. "50.07-r2"), and the "beta" release channel.
+1. Post release notes on Steam
+    - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
+    - Select "A game update"
+    - Select "Regular update"
+    - Set the release version as the "Event title" (e.g. "DFHack 50.07-r2")
+    - Click "Link to build" and select the beta branch (be sure the build has been deployed to the beta branch already)
+        - the release notes will travel with the build when we promote it to the default branch
+    - Add patch notes to the "Event description" field
+    - Add demo videos to the "Artwork" field
 1. Go to the [Steam builds page](https://partner.steamgames.com/apps/builds/2346660) and promote the build to the "default" branch
     - For the build that you just pushed to "beta", click the "-- Select an app branch --" drop-down and select "default"
     - Click on "Preview Change"
     - Commit the change
 1. Send out release announcements
-    - Post release notes to both beta and public channel subscribers on Steam (process for this TBD)
     - Announce new version in r/dwarffortress ([example](https://www.reddit.com/r/dwarffortress/comments/127x7pr/dfhack_5007beta2_released/))
     - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8461792#msg8461792))
     - Update latest version text and link in [first post](http://www.bay12forums.com/smf/index.php?topic=164123.msg7453045#msg7453045) (if you are not Lethosor, ping Lethosor for this)
