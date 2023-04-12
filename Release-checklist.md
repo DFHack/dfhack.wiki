@@ -52,7 +52,7 @@ However, if we have already started committing beta features to `develop` and it
 1. Tag and push `dfhack`: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin develop` (replace "origin" with the DFHack repo remote if different for your setup)
     - This will re-trigger GitHub build actions for the commit, producing a build artifact that knows that it comes from a tagged commit (so `devel/check-release` will pass on this build).
 1. Download and test the release artifact
-    - Download the build artifact from the MSVC build action for the tagged commit
+    - Download the build artifact from the [MSVC build action](https://github.com/DFHack/dfhack/actions?query=event%3Apush) for the tagged commit
     - Rename it to `dfhack-$RELEASE-Windows-64bit.zip`
     - Install to a local clean DF folder
     - Test world generation, embark, saving, loading, saving
