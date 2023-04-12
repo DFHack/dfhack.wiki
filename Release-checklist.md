@@ -6,16 +6,16 @@ This process pushes a pre-release build to the Steam beta tester pool. It is int
 1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate. Set `DFHACK_RELEASE` to the *next* stable release version with a "rc#" suffix. For example, if the last stable release was "r1" then set the string to "r2rc1". If we do a second feedback release before the final stable "r2" then the string would be "r2rc2".
 1. Ensure the `DFHACK_PRERELEASE` flag is set to `TRUE`.
 1. Commit and push to `develop`
-1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the latest commit hash, the full version string (e.g. "50.07-r2b2"), and the "beta" release channel.
+1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the latest commit hash, the full version string (e.g. "50.07-r2rc2"), and the "beta" release channel.
 1. Post to beta channel subscribers on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
     - Select "Small update / Patch notes"
-    - Set the release version as the "Event title" (e.g. "DFHack 50.07-r2rc1")
+    - Set the release version as the "Event title" (e.g. "DFHack 50.07-r2rc2")
     - Click "Link to build" and select the beta branch (be sure the build has been deployed to the branch first)
     - Add patch notes and requests for feedback to the "Event description" field
 1. Monitor for beta channel subscriber feedback (on the Steam community page? process for this TBD)
-1. *Maybe* also post to Reddit and other announcement channels if we feel like we need to recruit more beta testers into the pool, but we should avoid posting so often that it is annoying for those who just want announcements for stable releases.
+1. *Maybe* also post to Reddit and other announcement channels if we feel like we need to recruit more beta testers into the pool, but we should avoid posting so often that it is annoying for those who don't use Steam or just want announcements for stable releases.
 
 # Stable release
 
