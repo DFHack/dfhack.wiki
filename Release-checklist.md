@@ -6,7 +6,7 @@ This process pushes a pre-release build to the Steam beta tester pool. It is int
 1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate. Set `DFHACK_RELEASE` to the *next* stable release version with a "rc#" suffix. For example, if the last stable release was "r1" then set the string to "r2rc1". If we do a second feedback release before the final stable "r2" then the string would be "r2rc2".
 1. Ensure the `DFHACK_PRERELEASE` flag is set to `TRUE`.
 1. Commit and push to `develop`
-1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the latest commit hash, the full version string (e.g. "50.07-r2rc2"), and the "beta" release channel.
+1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action with the latest commit hash, the full version string (e.g. "50.07-r2rc2"), and the "beta" release channel.
 1. Post to beta channel subscribers on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
