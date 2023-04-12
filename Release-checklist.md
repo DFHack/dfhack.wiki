@@ -1,18 +1,15 @@
-# Beta release
+# Interim release
 
-This process pushes a pre-release build to the beta tester pool for testing and feedback. It is intended to be low-toil and higher frequency than the stable release process.
+This process pushes a pre-release build to the Steam beta tester pool. It is intended to be low-toil and higher frequency than the stable release process and allows us to facilitate frequent public testing and feedback without compromising the stability of our "stable" releases. These releases will bypass the GitHub release page and will not be tagged in the source.
 
 1. Run the [Update submodules](https://github.com/DFHack/dfhack/actions/workflows/update-submodules.yml) GitHub action on the `develop` branch to ensure that all submodules are up to date.
-1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate. Set `DFHACK_RELEASE` to the *next* stable release version with a "b#" suffix. For example, if the last stable release was "r1" then set the string to "r2b1". If we do a second beta release before the final stable "r2" then the string would be "r2b2".
+1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate. Set `DFHACK_RELEASE` to the *next* stable release version with a "rc#" suffix. For example, if the last stable release was "r1" then set the string to "r2rc1". If we do a second interim release before the final stable "r2" then the string would be "r2rc2".
 1. Ensure the `DFHACK_PRERELEASE` flag is set to `TRUE`.
 1. Commit and push to `develop`
 1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the latest commit hash, the full version string (e.g. "50.07-r2b2"), and the "beta" release channel.
 1. Post to beta channel subscribers on Steam about the contents of the beta and what there is that we would like feedback on. (process for this TBD)
-1. Monitor for beta channel subscriber feedback (process for this TBD)
-
-Open questions:
-- Do we also want to make these interim beta releases available on our GitHub releases page? That would involve other tasks like tagging and maybe changelog updating (which adds toil). Perhaps we could automate the tagging and just not update the changelog, leaving the changelog to accumulate until we do a stable release? Do we care enough about these beta releases to tag them? They're intended to be lightweight and ephemeral. They might also unduly clutter the releases page.
-- Do we also want to post announcements to Reddit and other announcement channels? It might help recruitment into the beta tester pool, but it might also be annoying for those who just want announcements for releases that are intended for general public consumption.
+1. Monitor for beta channel subscriber feedback (on the Steam community page? process for this TBD)
+1. *Maybe* also post to Reddit and other announcement channels if we feel like we need to recruit more beta testers into the pool, but we should avoid posting so often that it is annoying for those who just want announcements for stable releases.
 
 # Stable release
 
