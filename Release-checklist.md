@@ -94,5 +94,6 @@ However, if we have already started committing beta features to `develop` and it
 1. Monitor all announcement channels for feedback and respond to questions/complaints
 1. Create a project on GitHub in the DFHack org for the next release
     - Copy the previous project (3 dot menu, "Copy project"), set DFHack as the owner
+    - In the new project, select settings and set the visibility to Public
     - Move any remaining To Do or In Progress items from last release project to next release project
     - Close project for last release
