@@ -3,18 +3,23 @@
 This process pushes a pre-release build to the Steam beta tester pool. It is intended to be low-toil and higher frequency than the stable release process and allows us to facilitate frequent public testing and feedback without compromising the stability of our "stable" releases. These releases will bypass the GitHub release page and will not be tagged in the source.
 
 1. Run the [Update submodules](https://github.com/DFHack/dfhack/actions/workflows/update-submodules.yml) GitHub action on the `develop` branch to ensure that all submodules are up to date.
-1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate. Set `DFHACK_RELEASE` to the *next* stable release version with a "rc#" suffix. For example, if the last stable release was "r1" then set the string to "r2rc1". If we do a second feedback release before the final stable "r2" then the string would be "r2rc2".
+1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate. Set `DFHACK_RELEASE` to the *next* stable release version with an "rc#" suffix. For example, if the last stable release was "r1" then set the string to "r2rc1". If we do a second feedback release before the final stable "r2" then the string would be "r2rc2".
 1. Ensure the `DFHACK_PRERELEASE` flag is set to `TRUE`.
 1. Commit and push to `develop`
 1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action with the latest commit hash, the full version string (e.g. "50.07-r2rc2"), and the "beta" release channel.
-1. Post to beta channel subscribers on Steam
+1. Associate release notes with the build on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
     - Select "Small update / Patch notes"
-    - Set the release version as the "Event title" (e.g. "DFHack 50.07-r2rc2")
-    - Click "Link to build" and select the beta branch (be sure the build has been deployed to the branch first)
+    - Set the "Event title" to the release version (e.g. "DFHack 50.07-r2rc2")
+    - Set the "Subtitle" to "DFHack pre-release (beta channel)"
+    - Add something significant to the "Summary" field (or leave blank)
     - Add patch notes and requests for feedback to the "Event description" field
-1. Monitor for beta channel subscriber feedback (on the Steam community page? process for this TBD)
+        - patch notes must be in BBcode; see [below](#converting-markdown-to-bbcode) for how to convert our release notes to BBcode
+        - Run `python docs/gen_changelog.py -a` in your local dfhack clone and copy the text from `docs/changelogs/future-github.txt`
+    - Click "Link to build" and select the beta branch (be sure the build has been deployed to the branch first. by the time you're done with the patch notes the build will likely be ready for you)
+    - Switch to the "Publish" tab and publish!
+1. Monitor for beta channel subscriber feedback on the Steam [community page](https://steamcommunity.com/app/2346660/eventcomments/)
 1. *Maybe* also post to Reddit and other announcement channels if we feel like we need to recruit more beta testers into the pool, but we should avoid posting so often that it is annoying for those who don't use Steam or just want announcements for stable releases.
 
 # Stable release
@@ -75,11 +80,15 @@ However, if we have already started committing beta features to `develop` and it
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
     - Select "Regular update"
-    - Set the release version as the "Event title" (e.g. "DFHack 50.07-r2")
-    - Click "Link to build" and select the beta branch (be sure the build has been deployed to the beta branch already)
+    - Set the "Event title" to the release version (e.g. "DFHack 50.07-r2rc2")
+    - Set the "Subtitle" to "DFHack stable release"
+    - Add a pithy blurb to the "Summary" field
+    - Add demo videos to the "Previously uploaded videos" area. You can drag the uploaded videos into place in the event description.
+    - Add demo videos, announcements, and highlights to the "Event description" field (patch notes must be in BBcode; see [below](#converting-markdown-to-bbcode) for how to convert our release notes to BBcode)
+        - There isn't enough room for the generated release notes -- add a link to the GitHub release page at the bottom of the announcement instead
+    - Click "Link to build" and select the beta branch (be sure the build has been deployed to the branch first. by the time you're done with the patch notes the build will likely be ready for you)
         - the release notes will travel with the build when we promote it to the default branch
-    - Add patch notes to the "Event description" field
-    - Add demo videos to the "Artwork" field
+    - Switch to the "Publish" tab and publish!
 1. Go to the [Steam builds page](https://partner.steamgames.com/apps/builds/2346660) and promote the build to the "default" branch
     - For the build that you just pushed to "beta", click the "-- Select an app branch --" drop-down and select "default"
     - Click on "Preview Change"
@@ -97,3 +106,17 @@ However, if we have already started committing beta features to `develop` and it
     - In the new project, select settings and set the visibility to Public
     - Move any remaining To Do or In Progress items from last release project to next release project
     - Close project for last release
+
+# Converting Markdown to BBcode
+
+Hopefully we can [automate](https://github.com/DFHack/dfhack/issues/3268) this in the future, but for now, here is the procedure:
+
+1. Get the markdown that you want to convert into some field on GitHub (can be a temporary text field that you then preview without saving)
+1. View the rendered release notes in your browser (these instructions are for Chrome, but other browsers probably have similar capabilities)
+1. Right click on the rendered text and inspect the DOM
+1. Copy the HTML element that contains the release notes
+1. Click on the "Import HTML" button on the Steam announcement form; paste in the HTML and click "Overwrite"
+1. Copy the generated BBCode out from the description field and into a text editor
+1. Fix it up. h3 elements (if any) aren't converted properly. Any monospaced text gets HTML tags instead of BBCode `[code]` tags, but you can't use them either since they force newlines. `[tt]` isn't supported. Any code tags just need to be removed entirely.
+1. Copy it all back into the description field for the announcement
+1. You're done.
