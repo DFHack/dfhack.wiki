@@ -20,6 +20,7 @@ This process pushes a pre-release build to the Steam beta tester pool. It is int
         - Run `python docs/gen_changelog.py -a` in your local dfhack clone and copy the text from `docs/changelogs/future-github.txt`
     - Click "Link to build" and select the beta branch (be sure the build has been deployed to the branch first. by the time you're done with the patch notes the build will likely be ready for you)
     - Switch to the "Publish" tab and publish!
+        - Note you have to "Skip warnings" for not having sufficient artwork
 1. Monitor for beta channel subscriber feedback on the Steam [community page](https://steamcommunity.com/app/2346660/eventcomments/)
 1. *Maybe* also post to Reddit and other announcement channels if we feel like we need to recruit more beta testers into the pool, but we should avoid posting so often that it is annoying for those who don't use Steam or just want announcements for stable releases.
 
@@ -76,6 +77,7 @@ However, if we have already started committing beta features to `develop` and it
     - Run `python docs/gen_changelog.py -a` in your local dfhack clone, copy the text from `docs/changelogs/$RELEASE-github.txt`, and paste it in to the bottom of the release description
     - Upload the renamed build artifact you downloaded to attach it to the release
     - Click on "Publish"
+        - Note you have to "Skip warnings" for not having sufficient artwork
 1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the tagged commit hash, the full version string (e.g. "50.07-r2"), and the "beta" release channel.
 1. Post release notes on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
