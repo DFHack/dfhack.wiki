@@ -82,7 +82,7 @@ However, if we have already started committing beta features to `develop` and it
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
     - Select "Regular update"
-    - Set the "Event title" to the release version (e.g. "DFHack 50.07-r2rc2")
+    - Set the "Event title" to the release version (e.g. "DFHack 50.07-r1")
     - Set the "Subtitle" to "DFHack stable release"
     - Add a pithy blurb to the "Summary" field
     - Add demo videos to the "Previously uploaded videos" area. You can drag the uploaded videos into place in the event description.
