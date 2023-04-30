@@ -77,7 +77,6 @@ However, if we have already started committing beta features to `develop` and it
     - Run `python docs/gen_changelog.py -a` in your local dfhack clone, copy the text from `docs/changelogs/$RELEASE-github.txt`, and paste it in to the bottom of the release description
     - Upload the renamed build artifact you downloaded to attach it to the release
     - Click on "Publish"
-        - Note you have to "Skip warnings" for not having sufficient artwork
 1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the tagged commit hash, the full version string (e.g. "50.07-r2"), and the "beta" release channel.
 1. Post release notes on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
