@@ -98,10 +98,10 @@ However, if we have already started committing beta features to `develop` and it
 1. Send out release announcements
     - Announce new version in r/dwarffortress ([example](https://www.reddit.com/r/dwarffortress/comments/127x7pr/dfhack_5007beta2_released/))
     - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8461792#msg8461792))
-    - Update latest version text and link in [first post](http://www.bay12forums.com/smf/index.php?topic=164123.msg7453045#msg7453045) (if you are not Lethosor, ping Lethosor for this)
+        - Update latest version text and link in [first post](http://www.bay12forums.com/smf/index.php?topic=164123.msg7453045#msg7453045) (if you are not Lethosor, ping Lethosor for this)
     - Announce in [#announcements](https://discord.com/channels/793331351645323264/807444616731295755) on DFHack Discord
     - Announce in [#mod-releases](https://discord.com/channels/329272032778780672/1066180550114680853) on Kitfox Discord
-    - Change the name of the release thread on Kitfox Discord to match the release version (if you are not Myk, ping Myk for this)
+        - Change the name of the release thread on Kitfox Discord to match the release version (if you are not Myk, ping Myk for this)
 1. Monitor all announcement channels for feedback and respond to questions/complaints
 1. Create a project on GitHub in the DFHack org for the next release
     - Copy the previous project (3 dot menu, "Copy project"), set DFHack as the owner
