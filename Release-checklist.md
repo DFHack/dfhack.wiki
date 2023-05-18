@@ -7,7 +7,7 @@ This process pushes a pre-release build to the Steam beta tester pool. It is int
     - Ensure the `DFHACK_PRERELEASE` flag is set to `TRUE`.
     - Commit and push to `develop`
 1. Tag `develop` (no need to tag the submodules) and push: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin`
-1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action with the latest commit hash, the full version string (e.g. "50.07-r2rc2"), and the "beta" release channel.
+1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action with the latest commit hash, the full version string (e.g. "50.07-r2rc2"), and the "staging" release channel.
 1. Associate release notes with the build on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
@@ -18,9 +18,10 @@ This process pushes a pre-release build to the Steam beta tester pool. It is int
     - Add patch notes and requests for feedback to the "Event description" field
         - patch notes must be in BBcode; see [below](#converting-markdown-to-bbcode) for how to convert our release notes to BBcode
         - Run `python docs/gen_changelog.py -a` in your local dfhack clone and copy the text from `docs/changelogs/future-github.txt`
-    - Click "Link to build" and select the beta branch (be sure the build has been deployed to the branch first. by the time you're done with the patch notes the build will likely be ready for you)
+    - Click "Link to build" and select the staging branch (be sure the build has been deployed to the branch first. by the time you're done with the patch notes the build will likely be ready for you)
     - Switch to the "Publish" tab and publish!
         - Note you have to "Skip warnings" for not having sufficient artwork
+    - [Promote](https://partner.steamgames.com/apps/builds/2346660) the build to the "beta" branch
 1. Monitor for beta channel subscriber feedback on the Steam [community page](https://steamcommunity.com/app/2346660/eventcomments/)
 1. *Maybe* also post to Reddit and other announcement channels if we feel like we need to recruit more beta testers into the pool, but we should avoid posting so often that it is annoying for those who don't use Steam or just want announcements for stable releases.
 
@@ -77,7 +78,7 @@ However, if we have already started committing beta features to `develop` and it
     - Run `python docs/gen_changelog.py -a` in your local dfhack clone, copy the text from `docs/changelogs/$RELEASE-github.txt`, and paste it in to the bottom of the release description
     - Upload the renamed build artifact you downloaded to attach it to the release
     - Click on "Publish"
-1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the tagged commit hash, the full version string (e.g. "50.07-r2"), and the "beta" release channel.
+1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the tagged commit hash, the full version string (e.g. "50.07-r2"), and the "staging" release channel.
 1. Post release notes on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
@@ -92,7 +93,7 @@ However, if we have already started committing beta features to `develop` and it
         - the release notes will travel with the build when we promote it to the default branch
     - Switch to the "Publish" tab and publish!
 1. Go to the [Steam builds page](https://partner.steamgames.com/apps/builds/2346660) and promote the build to the "default" branch
-    - For the build that you just pushed to "beta", click the "-- Select an app branch --" drop-down and select "default"
+    - For the build that you just pushed to "staging", click the "-- Select an app branch --" drop-down and select "default"
     - Click on "Preview Change"
     - Commit the change
 1. Send out release announcements
