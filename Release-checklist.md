@@ -14,8 +14,8 @@ This process pushes a pre-release build to the Steam beta tester pool. It is int
     - Select "Small update / Patch notes"
     - Set the "Event title" to the release version (e.g. "DFHack 50.07-r2rc2")
     - Set the "Subtitle" to "DFHack pre-release (beta channel)"
-    - Add something significant to the "Summary" field (or leave blank)
-    - Add patch notes and requests for feedback to the "Event description" field
+    - Mention release highlights in the "Summary" field
+    - Add patch notes and any specific requests for feedback to the "Event description" field
         - patch notes must be in BBcode; see [below](#converting-markdown-to-bbcode) for how to convert our release notes to BBcode
         - Run `python docs/gen_changelog.py -a` in your local dfhack clone and copy the text from `docs/changelogs/future-github.txt`
     - Click "Link to build" and select the staging branch (be sure the build has been deployed to the branch first. by the time you're done with the patch notes the build will likely be ready for you)
