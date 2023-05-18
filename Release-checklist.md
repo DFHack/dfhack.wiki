@@ -7,7 +7,7 @@ This process pushes a pre-release build to the Steam beta tester pool. It is int
     - Ensure the `DFHACK_PRERELEASE` flag is set to `TRUE`.
     - Commit and push to `develop`
 1. Tag `develop` (no need to tag the submodules) and push: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin`
-1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action with the latest commit hash, the full version string (e.g. "50.07-r2rc2"), and the "staging" release channel.
+1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action with the [latest commit hash](https://github.com/DFHack/dfhack/commits/develop), the full version string (e.g. "50.07-r2rc2"), and the "staging" release channel.
 1. Associate release notes with the build on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
