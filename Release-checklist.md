@@ -59,43 +59,51 @@ However, if we have already started committing beta features to `develop` and it
     - Ensure that any updates you pushed to submodules are tracked in the latest commit to `DFHack/develop`
 1. Tag and push `dfhack`: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin develop` (replace "origin" with the DFHack repo remote if different for your setup)
     - This will re-trigger GitHub build actions for the commit, producing a build artifact that knows that it comes from a tagged commit (so `devel/check-release` will pass on this build).
-1. Download and test the release artifact
+1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the tagged commit hash (or the default `develop` ref if it's the latest commit on `develop`), the full version string (e.g. "50.07-r2"), and the "staging" release channel.
+1. Switch to the Steam `staging` release channel (password: `stagingstagingstaging`) and download and test the update.
+    - Ensure DFHack starts DF when run from the Steam client
+    - Ensure the DFHack version string is accurate on the title page (should just be the release number, e.g. `DFHack 50.08-r2`, with no extra information or warnings)
+    - Run `devel/check-release`
+1. Download and test the GitHub release artifact
     - Download the build artifact from the [MSVC build action](https://github.com/DFHack/dfhack/actions?query=event%3Apush) for the tagged commit
     - Rename it to `dfhack-$RELEASE-Windows-64bit.zip`
     - Install to a local clean DF folder
+    - Ensure version on title screen matches Steam version
     - Test world generation, embark, saving, loading, saving
     - Make sure DF quits from the main menu normally
     - Run `devel/check-release`
-    - If something goes wrong, fix it, delete the tag both from [GitHub](https://github.com/DFHack/dfhack/tags) and locally (`git tag -d $RELEASE`), re-tag, and re-push
+    - If something goes wrong with this or the preceding step, fix it, delete the tag both from [GitHub](https://github.com/DFHack/dfhack/tags) and locally (`git tag -d $RELEASE`), re-tag, re-push, and re-test.
 1. Push develop to master (`git push origin develop:master`)
     - This will start the documentation build process and update the published "stable" docs
-1. Create and publish the GitHub release
+1. Prep release on GitHub
     - Go to the GitHub [Releases](https://github.com/DFHack/dfhack/releases) page
     - Click "Draft a new release"
     - Choose the tag you just pushed
     - Give the release a title that matches the version (e.g. "DFHack 50.07-r1")
-    - Add demo videos, announcements, highlight blurbs, etc. to the description (copy the formatting from earlier releases)
+    - Add announcements, highlights (with demo videos), etc. to the description (copy the formatting from earlier releases)
     - Run `python docs/gen_changelog.py -a` in your local dfhack clone, copy the text from `docs/changelogs/$RELEASE-github.txt`, and paste it in to the bottom of the release description
     - Upload the renamed build artifact you downloaded to attach it to the release
-    - Click on "Publish"
-1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the tagged commit hash, the full version string (e.g. "50.07-r2"), and the "staging" release channel.
+    - Save as draft (you'll need the preview for the next step)
 1. Post release notes on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
     - Select "Regular update"
     - Set the "Event title" to the release version (e.g. "DFHack 50.07-r1")
     - Set the "Subtitle" to "DFHack stable release"
-    - Add a pithy blurb to the "Summary" field
-    - Add demo videos to the "Previously uploaded videos" area. You can drag the uploaded videos into place in the event description.
-    - Add demo videos, announcements, and highlights to the "Event description" field (patch notes must be in BBcode; see [below](#converting-markdown-to-bbcode) for how to convert our release notes to BBcode)
-        - There isn't enough room for the generated release notes -- add a link to the GitHub release page at the bottom of the announcement instead
-    - Click "Link to build" and select the beta branch (be sure the build has been deployed to the branch first. by the time you're done with the patch notes the build will likely be ready for you)
+    - Add list of highlights to the "Summary" field
+    - Add demo videos to the "Previously uploaded videos" area. You can drag the uploaded videos into place later in the event description.
+    - Add release notes to the "Event description" field (must be in BBcode; see [below](#converting-markdown-to-bbcode) for how to convert our release notes to BBcode)
+        - If there isn't enough room for the generated release notes, add a link to the GitHub release page at the bottom of the announcement instead
+    - Click "Link to build" and select the staging branch (be sure the build has been deployed to the branch first. by the time you're done with the patch notes the build will likely be ready for you)
         - the release notes will travel with the build when we promote it to the default branch
+    - Go to the Artwork tab, select "Previously uploaded images", and double-click on STABLEannouncement6.png. Click Upload.
     - Switch to the "Publish" tab and publish!
 1. Go to the [Steam builds page](https://partner.steamgames.com/apps/builds/2346660) and promote the build to the "default" branch
     - For the build that you just pushed to "staging", click the "-- Select an app branch --" drop-down and select "default"
     - Click on "Preview Change"
     - Commit the change
+    - If the release is newer than what's on the `beta` branch, set it live on the `beta` branch as well
+1. Publish the prepped GitHub release
 1. Send out release announcements
     - Announce new version in r/dwarffortress ([example](https://www.reddit.com/r/dwarffortress/comments/127x7pr/dfhack_5007beta2_released/))
     - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8461792#msg8461792))
@@ -120,6 +128,9 @@ Hopefully we can [automate](https://github.com/DFHack/dfhack/issues/3268) this i
 1. Copy the HTML element that contains the release notes
 1. Click on the "Import HTML" button on the Steam announcement form; paste in the HTML and click "Overwrite"
 1. Copy the generated BBCode out from the description field and into a text editor
-1. Fix it up. h3 elements (if any) aren't converted properly. Any monospaced text gets HTML tags instead of BBCode `[code]` tags, but you can't use them either since they force newlines. `[tt]` isn't supported. Any code tags just need to be removed entirely.
+1. Fix it up:
+    - h3 elements (if any) aren't converted properly and need to be rewritten with square brackets
+    - Any monospaced text gets HTML tags instead of BBCode `[code]` tags, but you can't use them either since they force newlines. `[tt]` isn't supported. Any `<code>` tags just need to be removed entirely.
+    - Any `<details>` and `<summary>` tags need to be removed
 1. Copy it all back into the description field for the announcement
 1. You're done.
