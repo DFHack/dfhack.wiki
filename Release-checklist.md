@@ -65,7 +65,8 @@ However, if we have already started committing beta features to `develop` and it
     - Ensure the DFHack version string is accurate on the title page (should just be the release number, e.g. `DFHack 50.08-r2`, with no extra information or warnings)
     - Run `devel/check-release`
 1. Download and test the GitHub release artifact
-    - Download the build artifact from the [MSVC build action](https://github.com/DFHack/dfhack/actions?query=event%3Apush) for the tagged commit
+    - Download the build artifact from the [MSVC build action](https://github.com/DFHack/dfhack/actions?query=event%3Apush) for the tagged commit (e.g. *not* `develop`):
+![image](https://github.com/DFHack/dfhack/assets/977482/f660afdc-6d5c-46d8-bf52-0122f8257d24)
     - Rename it to `dfhack-$RELEASE-Windows-64bit.zip`
     - Install to a local clean DF folder
     - Ensure version on title screen matches Steam version
