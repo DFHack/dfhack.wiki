@@ -1,9 +1,9 @@
-# Feedback release
+# Beta release
 
 This process pushes a pre-release build to the Steam beta tester pool. It is intended to be low-toil and higher frequency than the stable release process and allows us to facilitate frequent public testing and feedback without compromising the stability of our "stable" releases. These releases will not be available on the GitHub release page, but can still be downloaded from the appropriate [GitHub build action](https://github.com/DFHack/dfhack/actions/workflows/build.yml?query=is%3Asuccess+event%3Apush++).
 
 1. Run the [Update submodules](https://github.com/DFHack/dfhack/actions/workflows/update-submodules.yml) GitHub action on the `develop` branch to ensure that all submodules are up to date.
-1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate. Set `DFHACK_RELEASE` to the *next* stable release version with an "rc#" suffix. For example, if the last stable release was "r1" then set the string to "r2rc1". If we do a second feedback release before the final stable "r2" then the string would be "r2rc2".
+1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate. Set `DFHACK_RELEASE` to the *next* stable release version with an "rc#" suffix. For example, if the last stable release was "r1" then set the string to "r2rc1". If we do a second beta release before the final stable "r2" then the string would be "r2rc2".
     - Ensure the `DFHACK_PRERELEASE` flag is set to `TRUE`.
     - Commit and push to `develop`
 1. Tag `develop` (no need to tag the submodules) and push: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin`
@@ -29,12 +29,12 @@ This process pushes a pre-release build to the Steam beta tester pool. It is int
 
 This process creates a stable DFHack release meant for widespread distribution. Stable releases come in two forms: straight from `develop` or from a point release branch.
 
-During "normal" times, we will test out new features in feedback releases until we reach a point of stability. Then, after the `develop` branch is feature frozen while we polish and fix bugs, we tag a release directly from `develop` `HEAD`.
+During "normal" times, we will test out new features in beta releases until we reach a point of stability. Then, after the `develop` branch is feature frozen while we polish and fix bugs, we tag a release directly from `develop` `HEAD`.
 
 However, if we have already started committing beta features to `develop` and it becomes necessary to put out a bugfix release for a problem in an already-released stable release, then we will create a new branch from the stable tag, cherry-pick fixes from `develop` onto that branch, and spin a release from there. After the point release is published, we'll update the changelog in `develop` to reflect the existence of the point release, moving bugfix line items to a new section dedicated to that point release.
 
 1. Triage remaining issues/PRs in the [release project](https://github.com/orgs/dfhack/projects)
-    - Don't feel pressure to merge anything risky just before a release. That's what feedback releases are for.
+    - Don't feel pressure to merge anything risky just before a release. That's what beta releases are for.
 1. In your local clone of the `DFHack/develop` branch, make sure your checkout and all submodules (listed in `.gitmodules`) are up to date with their latest public commits and have no uncommitted/unpushed local changes.
 1. Ensure that CI has not failed unexpectedly on the latest online changes:
     - https://github.com/DFHack/dfhack/commits/develop
