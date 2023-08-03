@@ -118,6 +118,7 @@ However, if we have already started committing beta features to `develop` and it
     - In the new project, select settings and set the visibility to Public
     - Move any remaining To Do or In Progress items from last release project to next release project
     - Close project for last release
+1. If this is a -r2 release or later, go to https://readthedocs.org/projects/dfhack/versions/ and "Edit" previous DFHack releases for the same DF version and mark them "Hidden" (also keep them "Active") so they no longer appear on the docs version selector.
 
 # Converting Markdown to BBcode
 
