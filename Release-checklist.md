@@ -7,7 +7,7 @@ This process pushes a pre-release build to the Steam beta tester pool. It is int
     - Ensure the `DFHACK_PRERELEASE` flag is set to `TRUE`.
     - Commit and push to `develop`
 1. Tag `develop` (no need to tag the submodules) and push: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin`
-1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action with the [latest commit hash](https://github.com/DFHack/dfhack/commits/develop) (or the default develop ref if it's the latest commit on develop), the full version string (e.g. "50.07-r2rc2"), and the "staging" release channel.
+    - This will automatically trigger a [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action to the "staging" Steam branch.
 1. Associate release notes with the build on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
@@ -58,16 +58,12 @@ However, if we have already started committing beta features to `develop` and it
 1. Commit and push changes to `develop`
     - Ensure that any updates you pushed to submodules are tracked in the latest commit to `DFHack/develop`
 1. Tag and push `dfhack`: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin develop` (replace "origin" with the DFHack repo remote if different for your setup)
-    - This will re-trigger GitHub build actions for the commit, producing a build artifact that knows that it comes from a tagged commit (so `devel/check-release` will pass on this build).
-1. Run the [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action With the tagged commit hash (or the default `develop` ref if it's the latest commit on `develop`), the full version string (e.g. "50.07-r2"), and the "staging" release channel.
+    - This will automatically trigger a [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action to the "staging" Steam branch and a [Deploy to GitHub](https://github.com/DFHack/dfhack/actions/workflows/github-release.yml) GitHub action to create a draft [release](https://github.com/DFHack/dfhack/releases) and attach the built artifacts.
 1. Switch to the Steam `staging` release channel (password: `stagingstagingstaging`) and download and test the update.
     - Ensure DFHack starts DF when run from the Steam client
     - Ensure the DFHack version string is accurate on the title page (should just be the release number, e.g. `DFHack 50.08-r2`, with no extra information or warnings)
     - Run `devel/check-release`
-1. Download and test the GitHub release artifact
-    - Download the build artifact from the [MSVC build action](https://github.com/DFHack/dfhack/actions?query=event%3Apush) for the tagged commit (e.g. *not* `develop`):
-![image](https://github.com/DFHack/dfhack/assets/977482/f660afdc-6d5c-46d8-bf52-0122f8257d24)
-    - Rename it to `dfhack-$RELEASE-Windows-64bit.zip`
+1. Download and test the GitHub release artifact now attached to the draft release
     - Install to a local clean DF folder
     - Ensure version on title screen matches Steam version
     - Test world generation, embark, saving, loading, saving
@@ -77,14 +73,9 @@ However, if we have already started committing beta features to `develop` and it
 1. Push develop to master (`git push origin develop:master`)
     - This will start the documentation build process and update the published "stable" docs
 1. Prep release on GitHub
-    - Go to the GitHub [Releases](https://github.com/DFHack/dfhack/releases) page
-    - Click "Draft a new release"
-    - Choose the tag you just pushed
-    - Give the release a title that matches the version (e.g. "DFHack 50.07-r1")
+    - Go to the draft [release](https://github.com/DFHack/dfhack/releases) on GitHub
     - Add announcements, highlights (with demo videos), etc. to the description (copy the formatting from earlier releases)
     - Run `python docs/gen_changelog.py -a` in your local dfhack clone, copy the text from `docs/changelogs/$RELEASE-github.txt`, and paste it in to the bottom of the release description
-    - Upload the renamed build artifact you downloaded to attach it to the release
-    - Save as draft (you'll need the preview for the next step)
 1. Post release notes on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
