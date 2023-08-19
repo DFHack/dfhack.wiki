@@ -1,13 +1,14 @@
 # Beta release
 
-This process pushes a pre-release build to the Steam beta tester pool. It is intended to be low-toil and higher frequency than the stable release process and allows us to facilitate frequent public testing and feedback without compromising the stability of our "stable" releases. These releases will not be available on the GitHub release page, but can still be downloaded from the appropriate [GitHub build action](https://github.com/DFHack/dfhack/actions/workflows/build.yml?query=is%3Asuccess+event%3Apush++).
+This process pushes a pre-release build to GitHub and Steam. It is intended to be low-toil and higher frequency than the stable release process and allows us to facilitate frequent public testing and feedback without compromising the stability of our "stable" releases.
 
 1. Run the [Update submodules](https://github.com/DFHack/dfhack/actions/workflows/update-submodules.yml) GitHub action on the `develop` branch to ensure that all submodules are up to date.
 1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate. Set `DFHACK_RELEASE` to the *next* stable release version with an "rc#" suffix. For example, if the last stable release was "r1" then set the string to "r2rc1". If we do a second beta release before the final stable "r2" then the string would be "r2rc2".
     - Ensure the `DFHACK_PRERELEASE` flag is set to `TRUE`.
     - Commit and push to `develop`
 1. Tag `develop` (no need to tag the submodules) and push: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin`
-    - This will automatically trigger a [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action to the "staging" Steam branch.
+    - This will automatically trigger [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) and [Deploy to GitHub](https://github.com/DFHack/dfhack/actions/workflows/github-release.yml) build workflows.
+1. Write release notes highlights and any requests for feedback in the [draft GitHub release](https://github.com/DFHack/dfhack/releases) and publish the draft.
 1. Associate release notes with the build on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
@@ -15,9 +16,8 @@ This process pushes a pre-release build to the Steam beta tester pool. It is int
     - Set the "Event title" to the release version (e.g. "DFHack 50.07-r2rc2")
     - Set the "Subtitle" to "DFHack pre-release (beta channel)"
     - Mention release highlights in the "Summary" field
-    - Add patch notes and any specific requests for feedback to the "Event description" field
+    - Transcode release notes from the GitHub release into the "Event description" field
         - patch notes must be in BBcode; see [below](#converting-markdown-to-bbcode) for how to convert our release notes to BBcode
-        - Run `python docs/gen_changelog.py -a` in your local dfhack clone and copy the text from `docs/changelogs/future-github.txt`
     - Click "Link to build" and select the staging branch (be sure the build has been deployed to the branch first. by the time you're done with the patch notes the build will likely be ready for you)
     - Switch to the "Publish" tab and publish!
         - Note you have to "Skip warnings" for not having sufficient artwork
@@ -47,7 +47,7 @@ However, if we have already started committing beta features to `develop` and it
     - `scripts/changelog.txt`
     - `library/xml/changelog.txt`
 1. Add new "Future" section to all `changelog.txt` files
-    - Pre-populate with category headers (e.g. "Fixes", "Misc Improvements", etc.). This helps contributors put entries in the correct sections.
+    - Pre-populate with category headers from the templates in the opening file comments. This helps contributors put entries in the correct sections.
 1. Commit changes to submodules
 1. Make sure everything compiles locally, including docs. Ensure `BUILD_TESTS` is `ON`.
     - On the title screen, run `test` (no arguments means all tests in all modes, including `fortress` mode, so have a fort save ready (in `region1` by default))
