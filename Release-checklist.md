@@ -7,7 +7,7 @@ This process pushes a pre-release build to GitHub and Steam. It is intended to b
     - Ensure the `DFHACK_PRERELEASE` flag is set to `TRUE`.
     - Commit and push to `develop`
 1. Tag `develop` (no need to tag the submodules) and push: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin`
-    - This will automatically trigger [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) and [Deploy to GitHub](https://github.com/DFHack/dfhack/actions/workflows/github-release.yml) build workflows.
+    - This will automatically trigger [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam-deploy.yml) and [Deploy to GitHub](https://github.com/DFHack/dfhack/actions/workflows/github-release.yml) build workflows.
 1. Write release notes highlights and any requests for feedback in the [draft GitHub release](https://github.com/DFHack/dfhack/releases) and publish the draft.
 1. Associate release notes with the build on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
