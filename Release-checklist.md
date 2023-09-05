@@ -34,14 +34,15 @@ During "normal" times, we will test out new features in beta releases until we r
 However, if we have already started committing beta features to `develop` and it becomes necessary to put out a bugfix release for a problem in an already-released stable release, then we will create a new branch from the stable tag, cherry-pick fixes from `develop` onto that branch, and spin a release from there. After the point release is published, we'll update the changelog in `develop` to reflect the existence of the point release, moving bugfix line items to a new section dedicated to that point release.
 
 1. Triage remaining issues/PRs in the [release project](https://github.com/orgs/dfhack/projects)
-    - Don't feel pressure to merge anything risky just before a release. That's what beta releases are for.
+    - Don't feel pressure to merge anything risky just before a stable release. That's what beta releases are for.
 1. In your local clone of the `DFHack/develop` branch, make sure your checkout and all submodules (listed in `.gitmodules`) are up to date with their latest public commits and have no uncommitted/unpushed local changes.
 1. Ensure that CI has not failed unexpectedly on the latest online changes:
     - https://github.com/DFHack/dfhack/commits/develop
     - https://github.com/DFHack/scripts/commits/master
     - https://github.com/DFHack/df-structures/commits/master
-1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate. Set `RELEASE` in your environment for the commands below (e.g. `RELEASE=50.07-r1`)
-1. Ensure the `DFHACK_PRERELEASE` flag is set to `FALSE`.
+1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate
+    - Ensure the `DFHACK_PRERELEASE` flag is set to `FALSE`.
+    - Set `RELEASE` in your environment for the commands below (e.g. `RELEASE=50.07-r1`)
 1. Replace "Future" with the version number and clean up changelog entries:
     - `docs/changelog.txt`
     - `scripts/changelog.txt`
@@ -49,67 +50,67 @@ However, if we have already started committing beta features to `develop` and it
 1. Add new "Future" section to all `changelog.txt` files
     - Pre-populate with category headers from the templates in the opening file comments. This helps contributors put entries in the correct sections.
 1. Commit changes to submodules
-1. Make sure everything compiles locally, including docs. Ensure `BUILD_TESTS` is `ON`.
-    - On the title screen, run `test` (no arguments means all tests in all modes, including `fortress` mode, so have a fort save ready (in `region1` by default))
 1. Tag and push submodules (e.g. `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin master`)
     - `scripts`
     - `library/xml`
     - `plugins/stonesense`
 1. Commit and push changes to `develop`
-    - Ensure that any updates you pushed to submodules are tracked in the latest commit to `DFHack/develop`
+    - Ensure that any updates you pushed to submodules are tracked in the commit to `DFHack/develop`
 1. Tag and push `dfhack`: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin develop` (replace "origin" with the DFHack repo remote if different for your setup)
     - This will automatically trigger a [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action to the "staging" Steam branch and a [Deploy to GitHub](https://github.com/DFHack/dfhack/actions/workflows/github-release.yml) GitHub action to create a draft [release](https://github.com/DFHack/dfhack/releases) and attach the built artifacts.
-1. Switch to the Steam `staging` release channel (password: `stagingstagingstaging`) and download and test the update.
+1. Switch to the Steam `staging` release channel in the Steam client (password: `stagingstagingstaging`) and download/test the update.
     - Ensure DFHack starts DF when run from the Steam client
     - Ensure the DFHack version string is accurate on the title page (should just be the release number, e.g. `DFHack 50.08-r2`, with no extra information or warnings)
     - Run `devel/check-release`
-1. Download and test the GitHub release artifact now attached to the draft release
+1. Download and test the GitHub release artifact attached to the draft release
     - Install to a local clean DF folder
     - Ensure version on title screen matches Steam version
     - Test world generation, embark, saving, loading, saving
     - Make sure DF quits from the main menu normally
     - Run `devel/check-release`
-    - If something goes wrong with this or the preceding step, fix it, delete the tag both from [GitHub](https://github.com/DFHack/dfhack/tags) and locally (`git tag -d $RELEASE`), re-tag, re-push, and re-test.
+    - If something goes wrong with this or the preceding step, fix it, delete the tag (both from [GitHub](https://github.com/DFHack/dfhack/tags) and locally (`git tag -d $RELEASE`)), re-tag, re-push, and re-test.
 1. Push develop to master (`git push origin develop:master`)
     - This will start the documentation build process and update the published "stable" docs
 1. Prep release on GitHub
     - Go to the draft [release](https://github.com/DFHack/dfhack/releases) on GitHub
-    - Add announcements, highlights (with demo videos), etc. to the description (copy the formatting from earlier releases)
-    - Run `python docs/gen_changelog.py -a` in your local dfhack clone, copy the text from `docs/changelogs/$RELEASE-github.txt`, and paste it in to the bottom of the release description
+    - Add announcements, highlights (with demo videos), etc. to the description
 1. Post release notes on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
     - Select "Regular update"
     - Set the "Event title" to the release version (e.g. "DFHack 50.07-r1")
     - Set the "Subtitle" to "DFHack stable release"
-    - Add list of highlights to the "Summary" field
+    - Add list of highlights (and maybe announcements, if significant) to the "Summary" field
     - Add demo videos to the "Previously uploaded videos" area. You can drag the uploaded videos into place later in the event description.
     - Add release notes to the "Event description" field (must be in BBcode; see [below](#converting-markdown-to-bbcode) for how to convert our release notes to BBcode)
-        - If there isn't enough room for the generated release notes, add a link to the GitHub release page at the bottom of the announcement instead
+        - If the generated release notes exceed the announcement length limits, add a link to the GitHub release page at the bottom of the announcement instead
     - Click "Link to build" and select the staging branch (be sure the build has been deployed to the branch first. by the time you're done with the patch notes the build will likely be ready for you)
-        - the release notes will travel with the build when we promote it to the default branch
-    - Go to the Artwork tab, select "Previously uploaded images", and double-click on STABLEannouncement6.png. Click Upload.
+        - the release notes will travel with the build when we promote it to other branches
+    - Go to the Artwork tab, select "Previously uploaded images", and double-click on STABLEannouncement6.png. Click "Upload" (even though it has already been uploaded).
     - Switch to the "Publish" tab and publish!
 1. Go to the [Steam builds page](https://partner.steamgames.com/apps/builds/2346660) and promote the build to the "default" branch
     - For the build that you just pushed to "staging", click the "-- Select an app branch --" drop-down and select "default"
     - Click on "Preview Change"
     - Commit the change
-    - If the release is newer than what's on the `beta` branch, set it live on the `beta` branch as well
+    - If the release is newer than what's on the `beta` and/or `testing` branches, set it live on those branches as well
 1. Publish the prepped GitHub release
 1. Send out release announcements
     - Announce new version in r/dwarffortress ([example](https://www.reddit.com/r/dwarffortress/comments/127x7pr/dfhack_5007beta2_released/))
-    - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8461792#msg8461792))
+        - Create the post in the Reddit web interface; the mobile app is extremely painful to use for posting
+        - Do an "Images & Video" post, sample title: "DFHack 50.07-beta2 released!", add the animated gifs to the post
+        - After posting, add each section of the release notes as its own comment, splitting out individual announcements and highlights. This gives people the opportunity to respond directly to the portion of the release notes that interests them; it also helps us avoid size limits for comments. You can include a single still shot (.png file) per comment, but you have to switch to "Fancy Pants Editor" to do it. You can only switch editors once, or the image will get messed up (that is, the image will turn into a hyperlink to an image). Suggested procedure is to prepare the comment in markdown, switch to Fancy Pants Editor, and add images just before submitting the comment.
+    - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8490168#msg8490168))
         - Update latest version text and link in [first post](http://www.bay12forums.com/smf/index.php?topic=164123.msg7453045#msg7453045) (if you are not Lethosor, ping Lethosor for this)
     - Announce in [#announcements](https://discord.com/channels/793331351645323264/807444616731295755) on DFHack Discord
     - Announce in [#mod-releases](https://discord.com/channels/329272032778780672/1066180550114680853) on Kitfox Discord
         - Change the name of the release thread on Kitfox Discord to match the release version (if you are not Myk, ping Myk for this)
 1. Monitor all announcement channels for feedback and respond to questions/complaints
 1. Create a project on GitHub in the DFHack org for the next release
-    - Copy the previous project (3 dot menu, "Copy project"), set DFHack as the owner
+    - Copy the previous project (3 dot menu, "Make a copy"), set DFHack as the owner
     - In the new project, select settings and set the visibility to Public
     - Move any remaining To Do or In Progress items from last release project to next release project
     - Close project for last release
-1. If this is a -r2 release or later, go to https://readthedocs.org/projects/dfhack/versions/ and "Edit" previous DFHack releases for the same DF version and mark them "Hidden" (also keep them "Active") so they no longer appear on the docs version selector.
+1. If this is a -r2 release or later, go to https://readthedocs.org/projects/dfhack/versions/ and "Edit" previous DFHack releases for the same DF version and mark them "Hidden" (keep the "Active" flag set) so they no longer appear on the docs version selector.
 
 # Converting Markdown to BBcode
 
