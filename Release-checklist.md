@@ -81,7 +81,7 @@ However, if we have already started committing beta features to `develop` and it
     - Set the "Event title" to the release version (e.g. "DFHack 50.07-r1")
     - Set the "Subtitle" to "DFHack stable release"
     - Add list of highlights (and maybe announcements, if significant) to the "Summary" field
-    - Add screenshots and demo videos to the "Previously uploaded videos" area. You can drag the uploaded images/videos into place later in the event description.
+    - Upload screenshots and demo videos via the button at the bottom of the "Previously uploaded videos" area
     - Add release notes to the "Event description" field (must be in BBcode; see [below](#converting-markdown-to-bbcode) for how to convert our release notes to BBcode)
         - Drag uploaded images/videos into their appropriate places in the announcement text
         - If the generated release notes exceed the announcement length limits, add a link to the GitHub release page at the bottom of the announcement instead
