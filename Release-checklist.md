@@ -68,7 +68,7 @@ However, if we have already started committing beta features to `develop` and it
     - Test world generation, embark, saving, loading, saving
     - Make sure DF quits from the main menu normally
     - Run `devel/check-release`
-    - If something goes wrong with this or the preceding step, fix it, delete the tag (both from [GitHub](https://github.com/DFHack/dfhack/tags) and locally (`git tag -d $RELEASE`)), re-tag, re-push, and re-test.
+    - If something goes wrong with this or the preceding step, fix it, delete the tag (both from [GitHub](https://github.com/DFHack/dfhack/tags) and locally (`git tag -d $RELEASE`)), re-tag, re-push, and re-test. Note that you do *not* need to remove the GitHub draft release -- the existing one will just get updated with the new tag and binaries.
 1. Push develop to master (`git push origin develop:master`)
     - This will start the documentation build process and update the published "stable" docs
 1. Prep release on GitHub
