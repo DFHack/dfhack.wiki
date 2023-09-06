@@ -124,6 +124,7 @@ Hopefully we can [automate](https://github.com/DFHack/dfhack/issues/3268) this i
 1. Click on the "Import HTML" button on the Steam announcement form; paste in the HTML and click "Overwrite"
 1. Copy the generated BBCode out from the description field and into a text editor
 1. Fix it up:
+    - Remove the "How do I download DFHack?" section -- people on Steam don't need it
     - Some `<h3>` elements aren't converted properly and need to be rewritten with square brackets
     - Any monospaced text gets HTML tags instead of BBCode `[code]` tags, but you can't use them either since they force newlines. `[tt]` isn't supported. Any `<code>` tags just need to be removed entirely.
     - Any `<details>` and `<summary>` tags need to be removed
