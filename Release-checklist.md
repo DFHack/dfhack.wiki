@@ -106,7 +106,7 @@ However, if we have already started committing beta features to `develop` and it
     - Announce in [#mod-releases](https://discord.com/channels/329272032778780672/1066180550114680853) on Kitfox Discord
         - Change the name of the release thread on Kitfox Discord to match the release version (if you are not Myk, ping Myk for this)
 1. Monitor all announcement channels for feedback and respond to questions/complaints
-1. Create a project on GitHub in the DFHack org for the next release
+1. Create a [project](https://github.com/orgs/dfhack/projects) on GitHub in the DFHack org for the next release
     - Copy the previous project (3 dot menu, "Make a copy"), set DFHack as the owner
     - In the new project, select settings and set the visibility to Public
     - Move any remaining To Do or In Progress items from last release project to next release project
