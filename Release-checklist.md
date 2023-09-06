@@ -57,7 +57,7 @@ However, if we have already started committing beta features to `develop` and it
 1. Commit and push changes to `develop`
     - Ensure that any updates you pushed to submodules are tracked in the commit to `DFHack/develop`
 1. Tag and push `dfhack`: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin develop` (replace "origin" with the DFHack repo remote if different for your setup)
-    - This will automatically trigger a [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam.yml) GitHub action to the "staging" Steam branch and a [Deploy to GitHub](https://github.com/DFHack/dfhack/actions/workflows/github-release.yml) GitHub action to create a draft [release](https://github.com/DFHack/dfhack/releases) and attach the built artifacts.
+    - This will automatically trigger a [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam-deploy.yml) GitHub action to the "staging" Steam branch and a [Deploy to GitHub](https://github.com/DFHack/dfhack/actions/workflows/github-release.yml) GitHub action to create a draft [release](https://github.com/DFHack/dfhack/releases) from a template and attach the built artifacts.
 1. Switch to the Steam `staging` release channel in the Steam client (password: `stagingstagingstaging`) and download/test the update.
     - Ensure DFHack starts DF when run from the Steam client
     - Ensure the DFHack version string is accurate on the title page (should just be the release number, e.g. `DFHack 50.08-r2`, with no extra information or warnings)
