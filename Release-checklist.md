@@ -96,7 +96,7 @@ However, if we have already started committing beta features to `develop` and it
     - If the release is newer than what's on the `beta` and/or `testing` branches, set it live on those branches as well
 1. Publish the prepped GitHub release
 1. Send out release announcements
-    - Announce new version in r/dwarffortress ([example](https://www.reddit.com/r/dwarffortress/comments/127x7pr/dfhack_5007beta2_released/))
+    - Announce new version in r/dwarffortress ([example](https://www.reddit.com/r/dwarffortress/comments/16cl0q0/dfhack_5009r3_released/))
         - Create the post in the Reddit web interface; the mobile app is extremely painful to use for posting
         - Do an "Images & Video" post, sample title: "DFHack 50.09-r3 released!", add the animated gifs to the post (with appropriate captions naming the relevant tool and what is being demonstrated)
         - Add the "DFHack Official" flair to the post. If you're not a r/dwarffortress mod, ask Myk to do this.
