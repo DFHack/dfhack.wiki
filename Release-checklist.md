@@ -101,7 +101,7 @@ However, if we have already started committing beta features to `develop` and it
         - Do an "Images & Video" post, sample title: "DFHack 50.09-r3 released!", add the animated gifs to the post (with appropriate captions naming the relevant tool and what is being demonstrated)
         - Add the "DFHack Official" flair to the post. If you're not a r/dwarffortress mod, ask Myk to do this.
         - After posting, add each section of the release notes as its own comment, splitting out individual announcements and highlights. This gives people the opportunity to respond directly to the portion of the release notes that interests them; it also helps us avoid size limits for comments. You can include a single still shot (.png file) per comment, but you have to switch to "Fancy Pants Editor" to do it. You can only switch editors once, or the image will get messed up (that is, the image will turn into a hyperlink to an image). Suggested procedure is to prepare the comment in markdown, switch to Fancy Pants Editor, and add images just before submitting the comment.
-    - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8490168#msg8490168))
+    - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8501718#msg8501718))
         - Update latest version text and link in [first post](http://www.bay12forums.com/smf/index.php?topic=164123.msg7453045#msg7453045) (if you are not Lethosor, ping Lethosor for this)
     - Announce in [#announcements](https://discord.com/channels/793331351645323264/807444616731295755) on DFHack Discord
     - Announce in [#mod-releases](https://discord.com/channels/329272032778780672/1066180550114680853) on Kitfox Discord
