@@ -31,7 +31,7 @@ This process creates a stable DFHack release meant for widespread distribution. 
 
 During "normal" times, we will test out new features in beta releases until we reach a point of stability. Then, after the `develop` branch is feature frozen while we polish and fix bugs, we tag a release directly from `develop` `HEAD`.
 
-However, if we have already started committing beta features to `develop` and it becomes necessary to put out a bugfix release for a problem in an already-released stable release, then we will create a new branch from the stable tag, cherry-pick fixes from `develop` onto that branch, and spin a release from there. After the point release is published, we'll update the changelog in `develop` to reflect the existence of the point release, moving bugfix line items to a new section dedicated to that point release.
+However, if we have already started committing beta features to `develop` and it becomes necessary to put out a bugfix release for a problem in an already-released stable release, then we will create a new branch from the stable tag, cherry-pick fixes from `develop` onto that branch, and spin a release from there. After the point release is published, we'll update the changelog in `develop` to reflect the existence of the point release, moving bugfix line items to a new section dedicated to that point release. Note that when tagging a release off a branch that is not `develop`, the release automation will not trigger. You will need to kick off the "Deploy to GitHub" and "Deploy to Steam" workflows manually.
 
 1. Triage remaining issues/PRs in the [release project](https://github.com/orgs/dfhack/projects)
     - Don't feel pressure to merge anything risky just before a stable release. That's what beta releases are for.
