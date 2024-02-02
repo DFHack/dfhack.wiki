@@ -43,35 +43,28 @@ However, if we have already started committing beta features to `develop` and it
 1. Update version strings in [`CMakeLists.txt`](https://github.com/DFHack/dfhack/blob/develop/CMakeLists.txt#L193) as appropriate
     - Ensure the `DFHACK_PRERELEASE` flag is set to `FALSE`.
     - Set `RELEASE` in your environment for the commands below (e.g. `RELEASE=50.07-r1`)
-1. Replace "Future" with the version number and clean up changelog entries:
+1. Replace "Future" with the version number and clean up changelog entries; add new "Future" section (with headers pre-populated from the template at the top of the file):
     - `docs/changelog.txt`
     - `scripts/changelog.txt`
     - `library/xml/changelog.txt`
-1. Add new "Future" section to all `changelog.txt` files
-    - Pre-populate with category headers from the templates in the opening file comments. This helps contributors put entries in the correct sections.
-1. Commit changes to submodules
-1. Tag and push submodules (e.g. `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin master`)
+1. Do a top-level build to ensure the docs build cleanly
+1. Commit and push changes to submodules
+1. Commit and push changes to `develop`
+    - Ensure that any updates you pushed to submodules are tracked in the commit to `DFHack/develop`
+1. Tag `dfhack`: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin develop` (replace "origin" with the DFHack repo remote if different for your setup)
+    - This will automatically trigger a [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam-deploy.yml) GitHub action to the "staging" Steam branch and a [Deploy to GitHub](https://github.com/DFHack/dfhack/actions/workflows/github-release.yml) GitHub action to create a draft [release](https://github.com/DFHack/dfhack/releases) from a template and attach the built artifacts.
+1. Tag submodules (e.g. `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin master`)
     - `scripts`
     - `library/xml`
     - `plugins/stonesense`
-1. Commit and push changes to `develop`
-    - Ensure that any updates you pushed to submodules are tracked in the commit to `DFHack/develop`
-1. Tag and push `dfhack`: `git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin develop` (replace "origin" with the DFHack repo remote if different for your setup)
-    - This will automatically trigger a [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam-deploy.yml) GitHub action to the "staging" Steam branch and a [Deploy to GitHub](https://github.com/DFHack/dfhack/actions/workflows/github-release.yml) GitHub action to create a draft [release](https://github.com/DFHack/dfhack/releases) from a template and attach the built artifacts.
 1. Switch to the Steam `staging` release channel in the Steam client (password: `stagingstagingstaging`) and download/test the update.
     - Ensure DFHack starts DF when run from the Steam client
     - Ensure the DFHack version string is accurate on the title page (should just be the release number, e.g. `DFHack 50.08-r2`, with no extra information or warnings)
     - Run `devel/check-release`
-1. Download and test the GitHub release artifact attached to the draft release
-    - Install to a local clean DF folder
-    - Ensure version on title screen matches Steam version
-    - Test world generation, embark, saving, loading, saving
-    - Make sure DF quits from the main menu normally
-    - Run `devel/check-release`
-    - If something goes wrong with this or the preceding step, fix it, delete the tag (both from [GitHub](https://github.com/DFHack/dfhack/tags) and locally (`git tag -d $RELEASE`)), re-tag, re-push, and re-test. Note that you do *not* need to remove the GitHub draft release -- the existing one will just get updated with the new tag and binaries.
+    - If something goes wrong with this step, fix it, delete the tag (both from [GitHub](https://github.com/DFHack/dfhack/tags) and locally (`git tag -d $RELEASE`)), re-tag, re-push, and re-test. Note that you do *not* need to remove the GitHub draft release -- the existing one will just get updated with the new tag and binaries. You *can* remove the draft release, though, if you want the release notes to get regenerated.
 1. Push develop to master (`git push origin develop:master`)
     - This will start the documentation build process and update the published "stable" docs
-    - Note that if this is a -r1 release, you won't be able to push until a classic build is available on the Bay 12 website so the DFHack Test workflow can pass, which is a prerequisite for being able to push to `master`.
+    - Note that if this is a -r1 release, you won't be able to complete this step until a classic build is available on the Bay 12 website so the DFHack Test workflow can pass, which is a prerequisite for being able to push to `master`.
 1. Prep release on GitHub
     - Go to the draft [release](https://github.com/DFHack/dfhack/releases) on GitHub
     - Add announcements, highlights (with demo videos), etc. to the description
