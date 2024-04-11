@@ -91,7 +91,8 @@ However, if we have already started committing beta features to `develop` and it
 1. Send out release announcements
     - Announce new version in r/dwarffortress ([example](https://www.reddit.com/r/dwarffortress/comments/16cl0q0/dfhack_5009r3_released/))
         - Create the post in the Reddit web interface; the mobile app is extremely painful to use for posting
-        - Do an "Images & Video" post, sample title: "DFHack 50.09-r3 released!", add the animated gifs to the post (with appropriate captions naming the relevant tool and what is being demonstrated)
+        - Do an "Images & Video" post, sample title: "DFHack 50.12-r3 released! Open legends mode directly from an active fort, Dig through warm or damp tiles without interruption, Unlink buildings from levers"
+        - Add the animated gifs to the post (with appropriate captions naming the relevant tool and what is being demonstrated)
         - Add the "DFHack Official" flair to the post. If you're not a r/dwarffortress mod, ask Myk to do this.
         - After posting, add each section of the release notes as its own comment, splitting out individual announcements and highlights. This gives people the opportunity to respond directly to the portion of the release notes that interests them; it also helps us avoid size limits for comments. You can include a single still shot (.png file) per comment, but you have to switch to "Fancy Pants Editor" to do it. You can only switch editors once, or the image will get messed up (that is, the image will turn into a hyperlink to an image). Suggested procedure is to prepare the comment in markdown, switch to Fancy Pants Editor, and add images just before submitting the comment.
     - Announce new version in forum thread ([example](http://www.bay12forums.com/smf/index.php?topic=164123.msg8501718#msg8501718))
