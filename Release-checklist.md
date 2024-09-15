@@ -58,7 +58,7 @@ However, if we have already started committing beta features to `develop` and it
     - This will automatically trigger a [Deploy to Steam](https://github.com/DFHack/dfhack/actions/workflows/steam-deploy.yml) GitHub action to the "staging" Steam branch and a [Deploy to GitHub](https://github.com/DFHack/dfhack/actions/workflows/github-release.yml) GitHub action to create a draft [release](https://github.com/DFHack/dfhack/releases) from a template and attach the built artifacts.
 1. Switch to the Steam `staging` release channel in the Steam client (password: `stagingstagingstaging`) and download/test the update.
     - Ensure DFHack starts DF when run from the Steam client
-    - Ensure the DFHack version string is accurate on the title page (should just be the release number, e.g. `DFHack 50.08-r2`, with no extra information or warnings)
+    - Ensure the DFHack version string is accurate on the title page (should just be the release number, e.g. `DFHack 50.08-r2`, with no git hash or warnings)
     - Run `devel/check-release`
     - If something goes wrong with this step, fix it, delete the tag (both from [GitHub](https://github.com/DFHack/dfhack/tags) and locally (`git tag -d $RELEASE`)), re-tag, re-push, and re-test. Note that you do *not* need to remove the GitHub draft release -- the existing one will just get updated with the new tag and binaries. You *can* remove the draft release, though, if you want the release notes to get regenerated.
 1. Push develop to master (`git push origin develop:master`)
