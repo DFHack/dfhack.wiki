@@ -61,12 +61,12 @@ However, if we have already started committing beta features to `develop` and it
     - Ensure the DFHack version string is accurate on the title page (should just be the release number, e.g. `DFHack 50.08-r2`, with no git hash or warnings)
     - Run `devel/check-release`
     - If something goes wrong with this step, fix it, delete the tag (both from [GitHub](https://github.com/DFHack/dfhack/tags) and locally (`git tag -d $RELEASE`)), re-tag, re-push, and re-test. Note that you do *not* need to remove the GitHub draft release -- the existing one will just get updated with the new tag and binaries. You *can* remove the draft release, though, if you want the release notes to get regenerated.
-1. Push develop to master (`git push origin develop:master`)
-    - This will start the documentation build process and update the published "stable" docs
-    - Note that if this is a -r1 release, you won't be able to complete this step until a classic build is available on the Bay 12 website so the DFHack Test workflow can pass, which is a prerequisite for being able to push to `master`.
 1. Prep release on GitHub
     - Go to the draft [release](https://github.com/DFHack/dfhack/releases) on GitHub
     - Add announcements, highlights (with demo videos), etc. to the description
+1. Push develop to master (`git push origin develop:master`)
+    - This will start the documentation build process and update the published "stable" docs
+    - Note that if this is a -r1 release, you won't be able to complete this step until a classic build is available on the Bay 12 website so the DFHack Test workflow can pass, which is a prerequisite for being able to push to `master`.
 1. Post release notes on Steam
     - Go to the [announcement creation page](https://steamcommunity.com/games/2346660/partnerevents/create)
     - Select "A game update"
