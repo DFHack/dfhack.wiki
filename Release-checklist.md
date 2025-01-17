@@ -47,7 +47,7 @@ However, if we have already started committing beta features to `develop` and it
     - `docs/changelog.txt`
     - `scripts/changelog.txt`
     - `library/xml/changelog.txt`
-    - `plugins/docs/changelog.txt`
+    - `plugins/stonesense/docs/changelog.txt`
 1. Do a top-level build to ensure the docs build cleanly
 1. Commit/push changes to submodules and tag (`git tag -a $RELEASE -m "Bump to $RELEASE"; git push --tags origin master`)
     - `scripts`
